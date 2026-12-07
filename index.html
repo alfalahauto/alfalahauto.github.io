@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog Stok Kereta</title>
@@ -104,12 +105,23 @@ dialog.dt::backdrop{background:#000c}
 .thumbs{scrollbar-width:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#111}
 .thumbs img{width:72px;height:54px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;flex:none;border:2px solid transparent}
 .thumbs img.on{opacity:1;border-color:#fff}
-.dt .body{padding:16px 20px 22px}
-.dt h2{font:800 24px/1.2 Archivo,sans-serif;margin:4px 0 6px}
-.dt .pr{font-size:28px;padding-top:6px}
-.dt ul{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
-.dt li{background:var(--pic);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
-.dt li::before{content:"♦ ";color:var(--redd)}
+.dgrid{display:grid;grid-template-columns:1fr}
+.dt .body{padding:18px 20px 24px}
+.dt .top{display:flex;align-items:center;gap:8px}
+.dt h2{font:800 24px/1.2 Archivo,sans-serif;margin:6px 0 12px}
+.pbox{background:var(--pic);border-radius:14px;padding:12px 16px;margin-bottom:6px}
+.pbox small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.dt .pbox .pr{font-size:30px;padding:2px 0 0;margin:0}
+.dt h3{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.sp svg,.ok svg{width:20px;height:20px;fill:none;stroke:var(--redd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-row:span 2}
+.sp span{font-size:11px;color:var(--mute);line-height:1.2}.sp b{font-size:14px;line-height:1.3}
+.ok{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ok li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:#16a34a14;border-radius:12px;padding:10px 12px}
+.ok svg{stroke:#16a34a;stroke-width:2.4;flex:none}
+.soon{margin:0;font-size:14px;color:var(--mute);background:var(--pic);border-radius:12px;padding:10px 12px}
+@media(min-width:900px){dialog.dt{width:min(1180px,100vw - 48px)}.dgrid{grid-template-columns:1.45fr 1fr;align-items:start}.dt .big{aspect-ratio:4/3;max-height:none}.dt .body{max-height:calc(100dvh - 24px);overflow:auto;padding:22px 24px}.dt .x{right:14px}}
 @media(max-width:600px){dialog.dt{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.dt .big{aspect-ratio:auto;height:48dvh;max-height:none}.dt h2{font-size:20px}.thumbs img{width:60px;height:45px}}
 @media(prefers-reduced-motion:no-preference){.car{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -310,12 +322,19 @@ const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}"
  </article>`;
 const STN={r:"Ready",b:"Booking"};
 const big=c=>{if(!c.pics)return `<div class="big">${svg(c)}</div>`;const [p,k]=c.pics;return `<div class="big">${gal(c).replace(/ loading="lazy"/g,"")}</div><div class="thumbs">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="" data-j="${j}"${j?"":' class="on"'}>`).join("")}</div>`};
+const IC={y:'<path d="M3 5h14v12H3zM3 8h14M7 3v3M13 3v3"/>',t:'<circle cx="10" cy="10" r="7"/><path d="M10 6v8M6.5 8h7"/>',e:'<path d="M4 8h3l2-2h4v3h2v4h-2v2H9l-2-2H4z"/>',k:'<path d="M3 12l2-5h10l2 5v3H3zM6 15v2M14 15v2"/>',b:'<path d="M10 3l2 4 4.5.6-3.2 3 .8 4.4L10 13l-4.1 2 .8-4.4-3.2-3L8 7z"/>',s:'<path d="M4 10l4 4 8-8"/>'};
+const ic=k=>`<svg viewBox="0 0 20 20" aria-hidden="true">${IC[k]}</svg>`;
+const row=(k,l,v)=>`<div class="sp">${ic(k)}<span>${l}</span><b>${esc(v)}</b></div>`;
 const openDt=c=>{const d=$("dt");
- d.innerHTML=`<button class="x" aria-label="Tutup">✕</button>${big(c)}<div class="body"><span class="co">${CO[c.co]}</span> <span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span>
+ d.innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="dgrid"><div class="media">${big(c)}</div><div class="body">
+ <div class="top"><span class="co">${CO[c.co]}</span><span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span></div>
  <h2>${esc(c.bname)} ${esc(c.name)}</h2>
- <div class="spec">Tahun ${esc(c.y)}<i>•</i>${esc(c.tr)}${c.cc?`<i>•</i>${esc(c.cc)}L`:""}<i>•</i>${TYPE[c.type]}</div>
- ${c.p?`<div class="pr">${rm(c.p)}<small>body cash</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}
- ${c.d.length?`<ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
+ <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
+ <h3>Spesifikasi</h3>
+ <div class="specs">${row("y","Tahun",c.y)}${row("t","Transmisi",c.tr)}${c.cc?row("e","Enjin",c.cc+"L"):""}${row("k","Jenis",TYPE[c.type])}${row("b","Jenama",c.bname)}${row("s","Status",STN[c.s])}</div>
+ <h3>Kelebihan</h3>
+ ${c.d.length?`<ul class="ok">${c.d.map(x=>`<li>${ic("s")}${esc(cap(x))}</li>`).join("")}</ul>`:'<p class="soon">Butiran lanjut akan dikemas kini. Hubungi kami untuk tanya.</p>'}
+ </div></div>`;
  d.showModal();d.scrollTop=0;};
 const sync=g=>{const i=Math.round(g.scrollLeft/g.clientWidth),ct=g.parentNode.querySelector(".cnt");if(ct)ct.textContent=(i+1)+"/"+g.children.length;
  if(g.closest("dialog"))$("dt").querySelectorAll(".thumbs img").forEach((t,j)=>t.classList.toggle("on",j===i))};

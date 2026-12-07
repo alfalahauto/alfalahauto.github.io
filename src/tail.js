@@ -47,12 +47,12 @@ const $=id=>document.getElementById(id);
 const n=s=>cars.filter(c=>c.s===s).length;
 $("stats").innerHTML=`<div><b>${n("r")}</b><span>ready</span></div><div><b>${n("b")}</b><span>booking</span></div><div><b>${cars.filter(c=>c.p&&c.p<10000).length}</b><span>bawah RM10k</span></div>`;
 [...new Set(cars.map(c=>c.brand))].sort().forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=cap(b);$("brand").appendChild(o)});
-const F={price:"",type:"",st:""};
+const F={price:"",type:"",st:""};let sortTouched=false;
 const QP=["5","10","15","20"];
 const LBL={price:{"5":"Bawah RM5k","10":"Bawah RM10k","15":"Bawah RM15k","20":"Bawah RM20k","20+":"RM20k ke atas"},type:TYPE,st:{r:"Ready",b:"Booking"}};
 const okPrice=c=>!F.price||(F.price==="20+"?c.p>=20000:c.p>0&&c.p<+F.price*1000);
 const render=()=>{
- const q=$("q").value.trim().toUpperCase(),b=$("brand").value,so=$("sort").value;
+ const q=$("q").value.trim().toUpperCase(),b=$("brand").value,so0=$("sort").value,so=!sortTouched&&so0==="plo"&&F.price&&F.price!=="20+"?"phi":so0;
  let l=cars.filter(c=>okPrice(c)&&(!F.type||c.type===F.type)&&(!F.st||c.s===F.st)&&(!b||c.brand===b)&&(!q||(c.brand+" "+c.name.toUpperCase()+" "+c.y).includes(q)));
  const pv=c=>c.p||1e9;
  const cmp=so==="plo"?(a,z)=>pv(a)-pv(z):so==="phi"?(a,z)=>z.p-a.p:so==="new"?(a,z)=>z.yr-a.yr:(a,z)=>a.yr-z.yr;
@@ -70,7 +70,7 @@ $("done").addEventListener("click",()=>{toggle(false);$("grid").scrollIntoView({
 $("reset").addEventListener("click",()=>{for(const k in F)F[k]="";$("brand").value="";render()});
 $("active").addEventListener("click",e=>{const t=e.target.closest(".tag");if(!t)return;if(t.dataset.k==="brand")$("brand").value="";else F[t.dataset.k]="";render()});
 document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;const k=g.dataset.k;F[k]=g.classList.contains("quick")&&F[k]===t.dataset.v?"":t.dataset.v;render()}));
-$("q").addEventListener("input",render);$("brand").addEventListener("change",render);$("sort").addEventListener("change",render);
+$("q").addEventListener("input",render);$("brand").addEventListener("change",render);$("sort").addEventListener("change",()=>{sortTouched=true;render()});
 const slide=(b)=>{const g=b.parentNode.querySelector(".gal");g.scrollBy({left:(b.classList.contains("r")?1:-1)*g.clientWidth,behavior:"smooth"})};
 $("grid").addEventListener("click",e=>{const w=e.target.closest(".wa-mini");if(w){e.stopPropagation();waPick(cars[+w.dataset.wa]);return}const b=e.target.closest(".nav");if(b){slide(b);return}const a=e.target.closest(".car");if(a)openDt(cars[+a.dataset.id])});
 $("grid").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest(".car");if(a&&e.target===a){e.preventDefault();openDt(cars[+a.dataset.id])}});

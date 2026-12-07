@@ -1,0 +1,5 @@
+{
+ "_nota": "Isi nombor WhatsApp staff (format 60123456789), alamat, link Google Maps/Waze dan waktu buka. Kosongkan jika belum ada.",
+ "staff": [],
+ "location": {"address": "", "maps": "", "waze": "", "hours": ""}
+}

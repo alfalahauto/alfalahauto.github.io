@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Kereta Tunai Murah · Al Falah Auto, Paksheikh, Mr Kar Auto</title>
+<meta name="description" content="AWAS! Kami jual kereta tunai murah. Lihat stok terkini Al Falah Auto, Paksheikh dan Mr Kar Auto: gambar, harga body cash dan WhatsApp terus.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfalahauto.github.io/">
+<meta property="og:title" content="AWAS! Kami Jual Kereta Tunai Murah">
+<meta property="og:description" content="Stok terkini Al Falah Auto, Paksheikh dan Mr Kar Auto. Gambar, harga body cash, WhatsApp terus.">
+<meta property="og:image" content="https://alfalahauto.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: kedai kereta tunai yang lantang di atas, kemas dan tenang di bawah.
+   IDEA: papan tanda "AWAS" merah di tepi jalan, kemudian senarai macam app jual kereta.
+   PICTURE: grid kad seragam, gambar 4:3, harga besar, status jelas.
+   COLOUR and TYPE: merah papan tanda, putih, arang; Archivo + Inter.
+   LAYOUT: tajuk merah penuh lebar, bar carian melekat + panel tapis, grid 2 lajur di telefon. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#111214);--card:light-dark(#fff,#1b1d20);--ink:light-dark(#121417,#f1f2f4);
+--mute:light-dark(#6b7178,#9aa1a8);--line:light-dark(#e4e6ea,#2a2d31);--red:#e1251b;--redd:light-dark(#b81810,#ff5247);
+--ok:light-dark(#0f7a47,#38d18a);--okbg:light-dark(#e6f6ee,#12301f);--bk:light-dark(#9a5b00,#f6b13c);--bkbg:light-dark(#fff2dc,#35270d);
+--pic:light-dark(#eceef1,#23262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:#0b0b0c;color:#fff;padding:22px 0 20px;background-image:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 14px);border-bottom:4px solid var(--red)}
+.logos{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:clamp(10px,4vw,56px);align-items:center;max-width:900px;margin:0 auto}
+.logos img{display:block;width:100%;height:auto;mix-blend-mode:lighten}
+.logos .ps{padding:0 2%}
+h1{font:800 clamp(22px,5.2vw,48px)/1.08 Archivo,sans-serif;margin:18px 0 0;text-align:center;color:#ffd21f;letter-spacing:.01em;text-wrap:balance;text-shadow:0 0 18px #ffd21f33}
+h1 em{font-style:normal;color:#ff2a1f;text-shadow:0 0 18px #ff2a1f44;margin-right:.35em}
+.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.stats div{background:#ffffff12;border:1px solid #ffffff1c;border-radius:12px;padding:8px 14px;text-align:center}
+.stats b{font:700 20px/1 Archivo,sans-serif;display:block}
+.stats span{font-size:12px;opacity:.8}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px}
+.search input{flex:1;border:0;background:none;font-size:16px;outline:none;min-height:44px}
+.search svg{flex:none;opacity:.5}
+.btn{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.btn .n{background:var(--red);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+.btn .n:empty{display:none}
+.active{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.active:empty{display:none}
+.tag{font-size:13px;background:var(--ink);color:var(--bg);border:0;border-radius:20px;padding:4px 10px;cursor:pointer}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px;margin-top:10px}
+.panel.open{display:block}
+.grp{padding:12px 0;border-bottom:1px solid var(--line)}
+.grp:last-of-type{border:0}
+.grp h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.link{background:none;border:0;color:var(--redd);font-weight:600;cursor:pointer;min-height:40px}
+.go{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:42px;padding:0 18px;font-weight:600;cursor:pointer}
+main{padding:16px 0 40px}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px}
+.meta b{font-size:15px}
+.meta span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.car{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px #0000000d,0 4px 14px #00000008;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:4/3;background:var(--pic)}
+.pic svg{position:absolute;left:8%;right:8%;top:22%;width:84%;height:62%}
+.pill{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+.pill.ready{color:var(--ok);background:var(--okbg)}
+.pill.book{color:var(--bk);background:var(--bkbg)}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.cnt{position:absolute;bottom:8px;right:8px;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#fffd;color:#111;font-size:18px;cursor:pointer;opacity:0;transition:opacity .2s}
+.pic:hover .nav,.nav:focus-visible{opacity:1}.nav.l{left:8px}.nav.r{right:8px}
+.ph{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--mute)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.co{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--redd)}
+.car h2{font:700 17px/1.25 Archivo,sans-serif;margin:2px 0 4px}
+.car h2 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.spec{font-size:13px;color:var(--mute)}
+.spec i{font-style:normal;margin:0 1px;opacity:.5}
+.pr{margin-top:auto;padding-top:10px;font:800 22px/1 Archivo,sans-serif;color:var(--redd);white-space:nowrap}
+.pr.na{font:600 14px Inter,sans-serif;color:var(--mute)}
+.pr small{font:500 11px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:20px 0 32px}
+@media(max-width:560px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info{padding:10px 11px 12px}.car h2{font-size:15px}.car h2 small{font-size:12px}
+ .pr{font-size:18px}.pr small{display:block;margin:4px 0 0}.spec{font-size:12px}
+ .btn .t{display:none}.ph{display:none}}
+.car{cursor:pointer;transition:transform .15s,box-shadow .15s}.car:hover{transform:translateY(-2px);box-shadow:0 6px 22px #0000001f}
+.car:focus-visible{outline:3px solid var(--redd);outline-offset:2px}
+.feat{display:flex;flex-wrap:nowrap;gap:5px;margin:8px 0 2px;height:24px;overflow:hidden}.feat span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#16a34a1a;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:18px}.feat span.more{background:var(--pic);color:var(--mute);flex:none}.feat span.none{background:var(--pic);color:var(--mute);font-weight:500}
+.more{font-size:12px;font-weight:600;color:var(--redd);margin-top:8px}
+dialog.dt{padding:0;border:0;border-radius:18px;width:min(940px,100vw - 24px);max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);overflow:auto}
+dialog.dt::backdrop{background:#000c}
+.dt .big{position:relative;background:#000;aspect-ratio:4/3;max-height:62dvh;width:100%}
+.dt .big .gal img{object-fit:contain}
+.dt .big .nav{opacity:1;width:44px;height:44px;font-size:24px}
+.dt .big .cnt{font-size:13px;bottom:12px;right:12px}
+.dt .x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer}
+.thumbs{scrollbar-width:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#111}
+.thumbs img{width:72px;height:54px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;flex:none;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:#fff}
+.dgrid{display:grid;grid-template-columns:1fr}
+.dt .body{padding:18px 20px 24px}
+.dt .top{display:flex;align-items:center;gap:8px}
+.dt h2{font:800 24px/1.2 Archivo,sans-serif;margin:6px 0 12px}
+.pbox{background:var(--pic);border-radius:14px;padding:12px 16px;margin-bottom:6px}
+.pbox small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.dt .pbox .pr{font-size:30px;padding:2px 0 0;margin:0}
+.dt h3{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.sp svg,.ok svg{width:20px;height:20px;fill:none;stroke:var(--redd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-row:span 2}
+.sp span{font-size:11px;color:var(--mute);line-height:1.2}.sp b{font-size:14px;line-height:1.3}
+.ok{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ok li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:#16a34a14;border-radius:12px;padding:10px 12px}
+.ok svg{stroke:#16a34a;stroke-width:2.4;flex:none}
+.soon{margin:0;font-size:14px;color:var(--mute);background:var(--pic);border-radius:12px;padding:10px 12px}
+@media(min-width:900px){dialog.dt{width:min(1180px,100vw - 48px)}.dgrid{grid-template-columns:1.45fr 1fr;align-items:start}.dt .big{aspect-ratio:4/3;max-height:none}.dt .body{max-height:calc(100dvh - 24px);overflow:auto;padding:22px 24px}.dt .x{right:14px}}
+@media(max-width:600px){dialog.dt{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.dt .big{aspect-ratio:auto;height:48dvh;max-height:none}.dt h2{font-size:20px}.thumbs img{width:60px;height:45px}}
+.pill.new{left:auto;right:10px;color:#fff;background:#e11d2a}
+.prow{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:10px}.prow .pr{margin-top:0;padding-top:0;flex:1;min-width:0}.prow .pr.na{white-space:normal;line-height:1.25}
+.wa-mini{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #25d36655}
+.wa-mini svg{width:21px;height:21px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 140px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.abtn svg{width:20px;height:20px}.abtn.wa{background:#25d366;border-color:#25d366;color:#fff}
+dialog.pick{border:0;border-radius:18px;padding:20px;width:min(380px,100vw - 32px);background:var(--card);color:var(--ink)}
+dialog.pick::backdrop{background:#000a}.pick h3{margin:0 0 4px;font:800 18px Archivo,sans-serif}.mute{color:var(--mute);font-size:13px;margin:0 0 12px}
+.staff{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.staff svg{width:22px;height:22px;color:#25d366}.pick .link{margin-top:8px;width:100%}
+.loc{max-width:1100px;margin:8px auto 0;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.loc h3{margin:0 0 6px;font:800 18px Archivo,sans-serif}.loc p{margin:2px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:no-preference){.car{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logos">
+    <img src="logo/alfalah.png" alt="Al Falah Auto" width="492" height="360">
+    <img class="ps" src="logo/paksheikh.png" alt="Paksheikh" width="1117" height="360">
+    <img src="logo/mrkar.png" alt="Mr Kar" width="488" height="360">
+  </div>
+  <h1><em>AWAS!</em>KAMI JUAL KERETA TUNAI MURAH!</h1>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="bar"><div class="wrap" style="flex-direction:column;gap:0">
+  <div style="display:flex;gap:8px">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari Myvi, Vios, 2014…" aria-label="Cari kereta"></label>
+    <button class="btn" id="fbtn" aria-expanded="false" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="t">Tapis</span><span class="n" id="fn"></span></button>
+  </div>
+  <div class="active" id="active"></div>
+  <div class="panel" id="panel">
+    <div class="grp"><h3>Bajet</h3><div class="chips" data-k="price">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="10">Bawah RM10k</button><button class="chip" data-v="20">Bawah RM20k</button><button class="chip" data-v="20+">RM20k ke atas</button></div></div>
+    <div class="grp"><h3>Jenis kereta</h3><div class="chips" data-k="type">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="mpv">MPV</button><button class="chip" data-v="sedan">Sedan</button><button class="chip" data-v="hatch">Hatchback</button><button class="chip" data-v="suv">SUV</button></div></div>
+    <div class="grp"><h3>Status</h3><div class="chips" data-k="st">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="r">Ready</button><button class="chip" data-v="b">Booking</button></div></div>
+    <div class="grp"><h3>Jenama</h3><select id="brand" aria-label="Jenama"><option value="">Semua jenama</option></select></div>
+    <div class="grp"><h3>Susun</h3><select id="sort" aria-label="Susun">
+      <option value="plo">Harga: rendah ke tinggi</option><option value="phi">Harga: tinggi ke rendah</option>
+      <option value="new">Tahun: baru dulu</option><option value="old">Tahun: lama dulu</option></select></div>
+    <div class="pfoot"><button class="link" id="reset">Kosongkan semua</button><button class="go" id="done">Tunjuk kereta</button></div>
+  </div>
+</div></div>
+
+<main><div class="wrap">
+  <div class="meta"><b id="count"></b><span id="upd"></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Tiada kereta sepadan. Cuba kosongkan tapisan.</p>
+</div></main>
+
+<dialog class="dt" id="dt" aria-label="Butiran kereta"></dialog>
+<section class="loc" id="loc" hidden></section>
+<dialog class="pick" id="pick" aria-label="Pilih staff"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap">Harga body cash. Harga dan ketersediaan boleh berubah. Tekan kereta untuk lihat gambar penuh dan butiran.</div></footer>
+
+<script>
+{

@@ -1,0 +1,1064 @@
+{
+ "updated": "2026-12-07",
+ "cars": [
+  {
+   "plate": "PFL7688",
+   "co": "AF",
+   "year": "2003",
+   "model": "HONDA CRV 2.0 AT",
+   "status": "b",
+   "price": 6888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AGX3600",
+   "co": "AF",
+   "year": "2008",
+   "model": "MITSUBISHI GRANDIS 2.4 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [
+    "NEW PAINT",
+    "FULL LEATHER SEAT"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "KDP7429",
+   "co": "AF",
+   "year": "2013",
+   "model": "KIA CERATO YD 1.6 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BLP8607",
+   "co": "AF",
+   "year": "2012",
+   "model": "PROTON EXORA BOLD CPS 1.6 MT",
+   "status": "r",
+   "price": 9388,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BHU6262",
+   "co": "AF",
+   "year": "2011",
+   "model": "TOYOTA RUSH G 1.5 AT",
+   "status": "b",
+   "price": 17888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WTN3977",
+   "co": "AF",
+   "year": "2010",
+   "model": "HONDA ACCORD I-VTEC VTI-L 2.0 AT",
+   "status": "b",
+   "price": 14888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JUT3457",
+   "co": "AF",
+   "year": "2012",
+   "model": "TOYOTA PRIUS C 1.5 AT",
+   "status": "b",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AHD2890",
+   "co": "AF",
+   "year": "2010",
+   "model": "TOYOTA VIOS 1.5 G AT",
+   "status": "r",
+   "price": 18888,
+   "features": [
+    "FULL LEATHER SEAT",
+    "CAMERA 360",
+    "ANDROID PLAYER(SOUNDSTREAM)",
+    "SPEAKER TWEETER SOUNDSTREAM"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "VFQ7258",
+   "co": "AF",
+   "year": "2013",
+   "model": "KIA OPTIMA K5 2.0 AT",
+   "status": "r",
+   "price": 17888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "DBY2413",
+   "co": "AF",
+   "year": "2012",
+   "model": "INOKOM I10 1.2 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [
+    "ORIGINAL CONDITION"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "CDA434",
+   "co": "AF",
+   "year": "2012",
+   "model": "PROTON PREVE CFE PREMIUM 1.6 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [
+    "PREMIUM TURBO",
+    "LEATHER SEAT",
+    "ANDROID PLAYER",
+    "NEW PAINT",
+    "READY PUSPAKOM (EXP 02/03/27)"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JNT8028",
+   "co": "AF",
+   "year": "2012",
+   "model": "HONDA CIVIC FB HYBRID 1.5 AT",
+   "status": "r",
+   "price": 16888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "PHS8717",
+   "co": "AF",
+   "year": "2007",
+   "model": "BMW 320I E90 2.0 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JHJ5203",
+   "co": "AF",
+   "year": "2005",
+   "model": "TOYOTA VIOS G 1.5 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [
+    "NEW PAINT",
+    "INTERIOR CUN"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "WB3449N",
+   "co": "AF",
+   "year": "2015",
+   "model": "PERODUA AXIA G 1.0 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JNL1394",
+   "co": "AF",
+   "year": "2012",
+   "model": "HONDA INSIGHT HYBRID 1.3 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [
+    "HYBRID"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "AFH8022",
+   "co": "AF",
+   "year": "2005",
+   "model": "HONDA CIVIC ES 1.7 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [
+    "ORIGINAL CONDITION"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JNW1808",
+   "co": "AF",
+   "year": "2012",
+   "model": "PEUGEOT 508 PREMIUM 1.6 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JQX2392",
+   "co": "AF",
+   "year": "2015",
+   "model": "PROTON IRIZ 1.3 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BJC3110",
+   "co": "AF",
+   "year": "2006",
+   "model": "PERODUA MYVI EZI 1.3 AT",
+   "status": "r",
+   "price": 8999,
+   "features": [
+    "DVD PLAYER"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "BMT2059",
+   "co": "AF",
+   "year": "2014",
+   "model": "PERODUA VIVA EZ 1.0 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [
+    "ORIGINAL CONDITION"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "1M4U5500",
+   "co": "AF",
+   "year": "2016",
+   "model": "HONDA HRV 1.8 V AT",
+   "status": "b",
+   "price": 36888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JNS2096",
+   "co": "AF",
+   "year": "2012",
+   "model": "TOYOTA ALTIS 1.8E AT",
+   "status": "r",
+   "price": 17888,
+   "features": [
+    "ANDROID PLAYER",
+    "REVERSE CAMERA",
+    "CONDITION TIP TOP",
+    "REAR MONITOR"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "VC6522",
+   "co": "AF",
+   "year": "2016",
+   "model": "PERODUA MYVI G 1.3 AT",
+   "status": "r",
+   "price": 17888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JD1847J",
+   "co": "AF",
+   "year": "2011/2018",
+   "model": "TOYOTA WISH X 1.8 AT",
+   "status": "r",
+   "price": 30888,
+   "features": [
+    "CONDITION TIPTOP",
+    "DVD PLAYER",
+    "NEW PAINT"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "W2477C",
+   "co": "AF",
+   "year": "2013",
+   "model": "PERODUA VIVA EZ 1.0 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WJS3312",
+   "co": "AF",
+   "year": "2001",
+   "model": "PERODUA KEMBARA EZ 1.3 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WPB821",
+   "co": "AF",
+   "year": "2005",
+   "model": "HONDA JAZZ VTEC 1.5 AT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WSC2809",
+   "co": "AF",
+   "year": "2008",
+   "model": "TOYOTA VIOS J 1.5 MT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "NCN2520",
+   "co": "AF",
+   "year": "2011",
+   "model": "NAZA FORTE SX 1.6 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JMP5222",
+   "co": "AF",
+   "year": "2011",
+   "model": "PROTON PERSONA H-LINE 1.6 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WSW8660",
+   "co": "AF",
+   "year": "2009",
+   "model": "PERODUA MYVI SE 2 1.3 AT",
+   "status": "r",
+   "price": 12888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WRP876",
+   "co": "AF",
+   "year": "2008",
+   "model": "HONDA STREAM 1.8 I-VTEC AT",
+   "status": "b",
+   "price": 15000,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "DAX541",
+   "co": "AF",
+   "year": "2006",
+   "model": "PERODUA KENARI EURO 1.0 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [
+    "ORIGINAL CONDITION"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "WXM3420",
+   "co": "AF",
+   "year": "2012",
+   "model": "PROTON SAGA FLX EXECUTIVE 1.3 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JMB7953",
+   "co": "AF",
+   "year": "2010",
+   "model": "PERODUA ALZA SX 1.5 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [
+    "ANDROID PLAYER"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JMV5743",
+   "co": "AF",
+   "year": "2008",
+   "model": "NISSAN GRAND LIVINA 1.8 AT",
+   "status": "b",
+   "price": 8888,
+   "features": [
+    "FULL LEATHER SEAT"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JGS8038",
+   "co": "AF",
+   "year": "2002",
+   "model": "NISSAN SENTRA 1.6 AT",
+   "status": "r",
+   "price": 3888,
+   "features": [
+    "PUSPAKOM READY (EXP 19/02/27)"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "BNM5035",
+   "co": "AF",
+   "year": "2015",
+   "model": "NISSAN SYLPHY XL COMFORT 2.0 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [
+    "COMFORT",
+    "FULL LEATHER SEAT",
+    "KEY LESS",
+    "2 KEY",
+    "SPORT RIM",
+    "NEW PAINT"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "WPJ2990",
+   "co": "AF",
+   "year": "2006",
+   "model": "HONDA CITY VTEC 1.5 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WVE3379",
+   "co": "AF",
+   "year": "2010",
+   "model": "HYUNDAI SONATA GLS 2.0 AT",
+   "status": "b",
+   "price": 12888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WUV1483",
+   "co": "AF",
+   "year": "2010",
+   "model": "PROTON EXORA CPS M-LINE 1.6 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JPK266",
+   "co": "AF",
+   "year": "2013",
+   "model": "TOYOTA AVANZA 1.5G AT",
+   "status": "r",
+   "price": 21888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JPQ2326",
+   "co": "AF",
+   "year": "2013",
+   "model": "PROTON PREVE EXECUTIVE 1.6 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JQN385",
+   "co": "AF",
+   "year": "2014",
+   "model": "PROTON SAGA FLX 1.3 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JQM2370",
+   "co": "AF",
+   "year": "2014",
+   "model": "PROTON SAGA FLX 1.3 MT",
+   "status": "r",
+   "price": 5888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JMM9662",
+   "co": "AF",
+   "year": "2010",
+   "model": "NISSAN GRAND LIVINA 1.8 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JG4834J",
+   "co": "AF",
+   "year": "2013",
+   "model": "HONDA CITY 1.5E AT",
+   "status": "r",
+   "price": 17888,
+   "features": [
+    "PADDLE SHIFT",
+    "2 KEYS"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JEM6981",
+   "co": "AF",
+   "year": "2001",
+   "model": "PROTON WIRA GL 1.5 MT",
+   "status": "r",
+   "price": 4888,
+   "features": [
+    "LEATHER SEAT"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "JPR282",
+   "co": "AF",
+   "year": "2006",
+   "model": "HONDA STREAM IV 2.0 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JNP8726",
+   "co": "AF",
+   "year": "2012",
+   "model": "NISSAN SYLPHY XL COMFORT 2.0 AT",
+   "status": "b",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WVS9212",
+   "co": "AF",
+   "year": "2011",
+   "model": "NISSAN SYLPHY COMFORT 2.0 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JQJ3615",
+   "co": "AF",
+   "year": "2014",
+   "model": "PERODUA ALZA AV 1.5 MT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "VGW3630",
+   "co": "AF",
+   "year": "2012",
+   "model": "PROTON INSPIRA 2.0 AT",
+   "status": "r",
+   "price": 20888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JKJ6654",
+   "co": "AF",
+   "year": "2007",
+   "model": "NISSAN LATIO SPORT 1.6 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [
+    "SEMI LEATHER SEAT",
+    "ANDROID PLAYER"
+   ],
+   "date_in": ""
+  },
+  {
+   "plate": "AGK1523",
+   "co": "AF",
+   "year": "2008",
+   "model": "TOYOTA AVANZA 1.5G AT",
+   "status": "b",
+   "price": 12888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WRL9664",
+   "co": "AF",
+   "year": "2008",
+   "model": "TOYOTA AVANZA 1.3E MT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "TBD885",
+   "co": "AF",
+   "year": "2002",
+   "model": "TOYOTA ESTIMA ACR30 2.4 AT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "VAF7081",
+   "co": "AF",
+   "year": "2016",
+   "model": "PERODUA ALZA SX 1.5 MT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "PMG6008",
+   "co": "AF",
+   "year": "2015",
+   "model": "PROTON SUPRIMA S PREMIUM 1.6 AT",
+   "status": "b",
+   "price": 12888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "PLB1974",
+   "co": "AF",
+   "year": "2003/2007",
+   "model": "TOYOTA ALPHARD X 2.4 AT",
+   "status": "r",
+   "price": 25888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WA7673M",
+   "co": "AF",
+   "year": "2014",
+   "model": "NISSAN ALMERA VL 1.5 AT",
+   "status": "r",
+   "price": 12888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WTS9980",
+   "co": "AF",
+   "year": "2010",
+   "model": "TOYOTA COROLLA ALTIS 1.8 G AT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "W9131V",
+   "co": "AF",
+   "year": "2014",
+   "model": "HYUNDAI SONATA GLS 2.0 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-11-30"
+  },
+  {
+   "plate": "WRJ5274",
+   "co": "AF",
+   "year": "2008",
+   "model": "TOYOTA VIOS 1.5G AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-03"
+  },
+  {
+   "plate": "MBY8553",
+   "co": "AF",
+   "year": "2010",
+   "model": "NISSAN LATIO SPORT 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-04"
+  },
+  {
+   "plate": "JPA5184",
+   "co": "PS",
+   "year": "2013",
+   "model": "INOKOM ELANTRA GLS 1.6 AT",
+   "status": "r",
+   "price": 14888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AKF9843",
+   "co": "PS",
+   "year": "2015",
+   "model": "PROTON SAGA FLX STANDARD 1.3 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BHS4118",
+   "co": "PS",
+   "year": "2005",
+   "model": "PERODUA MYVI EZI 1.3 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JPD7648",
+   "co": "PS",
+   "year": "2012",
+   "model": "PROTON EXORA BOLD CFE PREMIUM 1.6 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "SK8190A",
+   "co": "PS",
+   "year": "2016",
+   "model": "PROTON IRIZ STANDARD 1.3 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "PUTRAJAYA7435",
+   "co": "PS",
+   "year": "2012",
+   "model": "PROTON SAGA FL EXECUTIVE 1.6 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "VAW4518",
+   "co": "PS",
+   "year": "2012",
+   "model": "HYUNDAI SONATA GLS 2.0 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JTS7317",
+   "co": "PS",
+   "year": "2019",
+   "model": "PROTON SAGA 1.3 PREMIUM AT",
+   "status": "r",
+   "price": 16888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "NCM6481",
+   "co": "PS",
+   "year": "2011",
+   "model": "NISSAN GRAND LIVINA COMFORT 1.6 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JUD5735",
+   "co": "PS",
+   "year": "2020",
+   "model": "PROTON PERSONA STANDARD 1.6 AT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WPF7513",
+   "co": "PS",
+   "year": "2006",
+   "model": "HONDA ACCORD VTI 2.0 AT",
+   "status": "b",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WVX2873",
+   "co": "PS",
+   "year": "2011",
+   "model": "PERODUA MYVI 1.5 SE AT",
+   "status": "r",
+   "price": 15888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "DAX1112",
+   "co": "PS",
+   "year": "2013",
+   "model": "NISSAN ALMERA V 1.5 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AGC2653",
+   "co": "PS",
+   "year": "2007",
+   "model": "PERODUA MYVI EZ 1.3 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AHN1745",
+   "co": "PS",
+   "year": "2011",
+   "model": "PERODUA MYVI EZ 1.3 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BJX4126",
+   "co": "PS",
+   "year": "2008",
+   "model": "PERODUA MYVI EZ 1.3 AT",
+   "status": "r",
+   "price": 9888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AHF3329",
+   "co": "PS",
+   "year": "2010",
+   "model": "PROTON PERSONA B-LINE 1.6 AT",
+   "status": "b",
+   "price": 5888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "PKC7977",
+   "co": "PS",
+   "year": "2011",
+   "model": "NISSAN SENTRA SPORT COMFORT 1.6 AT",
+   "status": "r",
+   "price": 7888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WLQ8892",
+   "co": "PS",
+   "year": "2004",
+   "model": "TOYOTA VIOS G 1.5 AT",
+   "status": "r",
+   "price": 11888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "W3843P",
+   "co": "PS",
+   "year": "2014",
+   "model": "PROTON PREVE EXECUTIVE 1.6 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "CCJ7928",
+   "co": "PS",
+   "year": "2008",
+   "model": "PROTON SATRIA NEO H-LINE 1.6 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "NCM5005",
+   "co": "PS",
+   "year": "2011",
+   "model": "HONDA INSIGHT HYBRID 1.3 AT",
+   "status": "r",
+   "price": 10888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WTE7511",
+   "co": "PS",
+   "year": "2009",
+   "model": "TOYOTA VIOS 1.5J AT",
+   "status": "r",
+   "price": 16888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JKG6597",
+   "co": "PS",
+   "year": "2007",
+   "model": "PROTON WAJA 1.6 MT",
+   "status": "r",
+   "price": 4888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "NCP6611",
+   "co": "PS",
+   "year": "2011",
+   "model": "PROTON SAGA FL EXECUTIVE 1.3 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "BHH5810",
+   "co": "PS",
+   "year": "2004",
+   "model": "HONDA CITY IDSI 1.5 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WVC4823",
+   "co": "PS",
+   "year": "2016",
+   "model": "MITSUBISHI ATTRAGE GS 1.2 AT",
+   "status": "r",
+   "price": 13888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "RK629",
+   "co": "PS",
+   "year": "2011",
+   "model": "NAZA FORTE SX 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JG3726J",
+   "co": "PS",
+   "year": "2005",
+   "model": "INOKOM MATRIX GL 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JHB1198",
+   "co": "PS",
+   "year": "2003",
+   "model": "HONDA CITY IDSI 1.5 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JPT2101",
+   "co": "PS",
+   "year": "2013",
+   "model": "PROTON EXORA BOLD CPS 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "JQA4376",
+   "co": "PS",
+   "year": "2014",
+   "model": "PROTON PERSONA ELEGANCE 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "MBJ9288",
+   "co": "MK",
+   "year": "2006",
+   "model": "HONDA CITY VTEC 1.5 AT",
+   "status": "r",
+   "price": 6888,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WYR1086",
+   "co": "MK",
+   "year": "2013",
+   "model": "PROTON PERSONA 1.6 L MT",
+   "status": "r",
+   "price": 5888,
+   "features": [],
+   "date_in": ""
+  }
+ ]
+}

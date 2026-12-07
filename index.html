@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Stok Kereta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: kedai kereta tunai yang lantang di atas, kemas dan tenang di bawah.
+   IDEA: papan tanda "AWAS" merah di tepi jalan, kemudian senarai macam app jual kereta.
+   PICTURE: grid kad seragam, gambar 4:3, harga besar, status jelas.
+   COLOUR and TYPE: merah papan tanda, putih, arang; Archivo + Inter.
+   LAYOUT: tajuk merah penuh lebar, bar carian melekat + panel tapis, grid 2 lajur di telefon. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#111214);--card:light-dark(#fff,#1b1d20);--ink:light-dark(#121417,#f1f2f4);
+--mute:light-dark(#6b7178,#9aa1a8);--line:light-dark(#e4e6ea,#2a2d31);--red:#e1251b;--redd:light-dark(#b81810,#ff5247);
+--ok:light-dark(#0f7a47,#38d18a);--okbg:light-dark(#e6f6ee,#12301f);--bk:light-dark(#9a5b00,#f6b13c);--bkbg:light-dark(#fff2dc,#35270d);
+--pic:light-dark(#eceef1,#23262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:#0b0b0c;color:#fff;padding:22px 0 20px;background-image:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 14px);border-bottom:4px solid var(--red)}
+.logos{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:clamp(10px,4vw,56px);align-items:center;max-width:900px;margin:0 auto}
+.logos img{display:block;width:100%;height:auto;mix-blend-mode:lighten}
+.logos .ps{padding:0 2%}
+h1{font:800 clamp(22px,5.2vw,48px)/1.08 Archivo,sans-serif;margin:18px 0 0;text-align:center;color:#ffd21f;letter-spacing:.01em;text-wrap:balance;text-shadow:0 0 18px #ffd21f33}
+h1 em{font-style:normal;color:#ff2a1f;text-shadow:0 0 18px #ff2a1f44;margin-right:.35em}
+.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.stats div{background:#ffffff12;border:1px solid #ffffff1c;border-radius:12px;padding:8px 14px;text-align:center}
+.stats b{font:700 20px/1 Archivo,sans-serif;display:block}
+.stats span{font-size:12px;opacity:.8}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px}
+.search input{flex:1;border:0;background:none;font-size:16px;outline:none;min-height:44px}
+.search svg{flex:none;opacity:.5}
+.btn{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.btn .n{background:var(--red);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+.btn .n:empty{display:none}
+.active{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.active:empty{display:none}
+.tag{font-size:13px;background:var(--ink);color:var(--bg);border:0;border-radius:20px;padding:4px 10px;cursor:pointer}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px;margin-top:10px}
+.panel.open{display:block}
+.grp{padding:12px 0;border-bottom:1px solid var(--line)}
+.grp:last-of-type{border:0}
+.grp h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.link{background:none;border:0;color:var(--redd);font-weight:600;cursor:pointer;min-height:40px}
+.go{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:42px;padding:0 18px;font-weight:600;cursor:pointer}
+main{padding:16px 0 40px}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px}
+.meta b{font-size:15px}
+.meta span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.car{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px #0000000d,0 4px 14px #00000008;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:4/3;background:var(--pic)}
+.pic svg{position:absolute;left:8%;right:8%;top:22%;width:84%;height:62%}
+.pill{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+.pill.ready{color:var(--ok);background:var(--okbg)}
+.pill.book{color:var(--bk);background:var(--bkbg)}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.cnt{position:absolute;bottom:8px;right:8px;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#fffd;color:#111;font-size:18px;cursor:pointer;opacity:0;transition:opacity .2s}
+.pic:hover .nav,.nav:focus-visible{opacity:1}.nav.l{left:8px}.nav.r{right:8px}
+.ph{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--mute)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.co{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--redd)}
+.car h2{font:700 17px/1.25 Archivo,sans-serif;margin:2px 0 4px}
+.car h2 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.spec{font-size:13px;color:var(--mute)}
+.spec i{font-style:normal;margin:0 5px;opacity:.5}
+.pr{margin-top:auto;padding-top:10px;font:800 22px/1 Archivo,sans-serif;color:var(--redd);white-space:nowrap}
+.pr.na{font:600 14px Inter,sans-serif;color:var(--mute)}
+.pr small{font:500 11px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:20px 0 32px}
+@media(max-width:560px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info{padding:10px 11px 12px}.car h2{font-size:15px}.car h2 small{font-size:12px}
+ .pr{font-size:18px}.pr small{display:block;margin:4px 0 0}.spec{font-size:12px}
+ .btn .t{display:none}.ph{display:none}}
+@media(prefers-reduced-motion:no-preference){.car{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logos">
+    <img src="logo/alfalah.png" alt="Al Falah Auto" width="492" height="360">
+    <img class="ps" src="logo/paksheikh.png" alt="Paksheikh" width="1117" height="360">
+    <img src="logo/mrkar.png" alt="Mr Kar" width="488" height="360">
+  </div>
+  <h1><em>AWAS!</em>KAMI JUAL KERETA TUNAI MURAH!</h1>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="bar"><div class="wrap" style="flex-direction:column;gap:0">
+  <div style="display:flex;gap:8px">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari Myvi, Vios, 2014…" aria-label="Cari kereta"></label>
+    <button class="btn" id="fbtn" aria-expanded="false" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="t">Tapis</span><span class="n" id="fn"></span></button>
+  </div>
+  <div class="active" id="active"></div>
+  <div class="panel" id="panel">
+    <div class="grp"><h3>Bajet</h3><div class="chips" data-k="price">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="10">Bawah RM10k</button><button class="chip" data-v="20">Bawah RM20k</button><button class="chip" data-v="20+">RM20k ke atas</button></div></div>
+    <div class="grp"><h3>Jenis kereta</h3><div class="chips" data-k="type">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="mpv">MPV</button><button class="chip" data-v="sedan">Sedan</button><button class="chip" data-v="hatch">Hatchback</button><button class="chip" data-v="suv">SUV</button></div></div>
+    <div class="grp"><h3>Status</h3><div class="chips" data-k="st">
+      <button class="chip" data-v="">Semua</button><button class="chip" data-v="r">Ready</button><button class="chip" data-v="b">Booking</button></div></div>
+    <div class="grp"><h3>Jenama</h3><select id="brand" aria-label="Jenama"><option value="">Semua jenama</option></select></div>
+    <div class="grp"><h3>Susun</h3><select id="sort" aria-label="Susun">
+      <option value="plo">Harga: rendah ke tinggi</option><option value="phi">Harga: tinggi ke rendah</option>
+      <option value="new">Tahun: baru dulu</option><option value="old">Tahun: lama dulu</option></select></div>
+    <div class="pfoot"><button class="link" id="reset">Kosongkan semua</button><button class="go" id="done">Tunjuk kereta</button></div>
+  </div>
+</div></div>
+
+<main><div class="wrap">
+  <div class="meta"><b id="count"></b><span>Contoh · data STOCK KERETA 2026, 7 Dis 2026</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Tiada kereta sepadan. Cuba kosongkan tapisan.</p>
+</div></main>
+
+<footer><div class="wrap">Harga body cash. Harga dan ketersediaan boleh berubah. Gambar ialah lakaran sementara sehingga gambar sebenar dimasukkan.</div></footer>
+
+<script>
+{
+// [tahun, model, status, harga]  r = ready, b = booking; harga 0 = belum ada
+const RAW = [
+["2008","MITSUBISHI GRANDIS 2.4 AT","r",12999],["2013","KIA CERATO YD 1.6 AT","r",13888],["2012","PROTON EXORA BOLD CPS 1.6 MT","r",9888],
+["2010","TOYOTA VIOS 1.5 G AT","r",18888],["2013","KIA OPTIMA K5 2.0 AT","r",17888],["2012","INOKOM I10 1.2 AT","r",6888],
+["2012","PROTON PREVE CFE PREMIUM 1.6 AT","r",9888],["2012","HONDA CIVIC FB HYBRID 1.5 AT","r",16888],["2007","BMW 320I E90 2.0 AT","r",10888],
+["2005","TOYOTA VIOS G 1.5 AT","r",11888],["2015","PERODUA AXIA G 1.0 AT","r",13888],["2012","HONDA INSIGHT HYBRID 1.3 AT","r",11888],
+["2005","HONDA CIVIC ES 1.7 AT","r",8888],["2012","PEUGEOT 508 PREMIUM 1.6 AT","r",10888],["2015","PROTON IRIZ 1.3 AT","r",11888],
+["2006","PERODUA MYVI EZI 1.3 AT","r",8999],["2014","PERODUA VIVA EZ 1.0 AT","r",8888],["2016","HONDA HRV 1.8 V AT","r",36888],
+["2012","TOYOTA ALTIS 1.8E AT","r",19888],["2016","PERODUA MYVI G 1.3 AT","r",17888],["2011","TOYOTA WISH X 1.8 AT","r",31888],
+["2013","PERODUA VIVA EZ 1.0 AT","r",7888],["2001","PERODUA KEMBARA EZ 1.3 AT","r",9888],["2005","HONDA JAZZ VTEC 1.5 AT","r",15888],
+["2008","TOYOTA VIOS J 1.5 MT","r",15888],["2011","NAZA FORTE SX 1.6 AT","r",9888],["2011","PROTON PERSONA H-LINE 1.6 AT","r",6888],
+["2009","PERODUA MYVI SE 2 1.3 AT","r",12888],["2006","PERODUA KENARI EURO 1.0 AT","r",6888],["2012","PROTON SAGA FLX EXECUTIVE 1.3 AT","r",7888],
+["2010","PERODUA ALZA SX 1.5 AT","r",11888],["2008","NISSAN GRAND LIVINA 1.8 AT","r",8888],["2002","NISSAN SENTRA 1.6 AT","r",3888],
+["2015","NISSAN SYLPHY XL COMFORT 2.0 AT","r",14888],["2006","HONDA CITY VTEC 1.5 AT","r",7888],["2010","PROTON EXORA CPS M-LINE 1.6 AT","r",7888],
+["2013","TOYOTA AVANZA 1.5G AT","r",21888],["2013","PROTON PREVE EXECUTIVE 1.6 AT","r",8888],["2014","PROTON SAGA FLX 1.3 AT","r",8888],
+["2014","PROTON SAGA FLX 1.3 MT","r",5888],["2010","NISSAN GRAND LIVINA 1.8 AT","r",11888],["2013","HONDA CITY 1.5E AT","r",17888],
+["2001","PROTON WIRA GL 1.5 MT","r",4888],["2006","HONDA STREAM IV 2.0 AT","r",13888],["2011","NISSAN SYLPHY COMFORT 2.0 AT","r",9888],
+["2014","PERODUA ALZA AV 1.5 MT","r",15888],["2012","PROTON INSPIRA 2.0 AT","r",20888],["2007","NISSAN LATIO SPORT 1.6 AT","r",7888],
+["2008","TOYOTA AVANZA 1.3E MT","r",9888],["2002","TOYOTA ESTIMA ACR30 2.4 AT","r",15888],["2016","PERODUA ALZA SX 1.5 MT","r",15888],
+["2003/2007","TOYOTA ALPHARD X 2.4 AT","r",25888],["2014","NISSAN ALMERA VL 1.5 AT","r",12888],["2010","TOYOTA COROLLA ALTIS 1.8 G AT","r",15888],
+["2014","HYUNDAI SONATA GLS 2.0 AT","r",0],["2003","PERODUA KENARI 1.0 MT","r",0],
+["2013","INOKOM ELANTRA GLS 1.6 AT","r",14888],["2015","PROTON SAGA FLX STANDARD 1.3 AT","r",8888],["2005","PERODUA MYVI EZI 1.3 AT","r",10888],
+["2012","PROTON EXORA BOLD CFE PREMIUM 1.6 AT","r",10888],["2016","PROTON IRIZ STANDARD 1.3 AT","r",11888],["2012","PROTON SAGA FL EXECUTIVE 1.6 AT","r",7888],
+["2012","HYUNDAI SONATA GLS 2.0 AT","r",13888],["2019","PROTON SAGA 1.3 PREMIUM AT","r",16888],["2011","NISSAN GRAND LIVINA COMFORT 1.6 AT","r",11888],
+["2020","PROTON PERSONA STANDARD 1.6 AT","r",15888],["2011","PERODUA MYVI 1.5 SE AT","r",15888],["2013","NISSAN ALMERA V 1.5 AT","r",0],
+["2007","PERODUA MYVI EZ 1.3 AT","r",9888],["2011","PERODUA MYVI EZ 1.3 AT","r",9888],["2008","PERODUA MYVI EZ 1.3 AT","r",9888],
+["2011","NISSAN SENTRA SPORT COMFORT 1.6 AT","r",7888],["2004","TOYOTA VIOS G 1.5 AT","r",11888],["2014","PROTON PREVE EXECUTIVE 1.6 AT","r",10888],
+["2008","PROTON SATRIA NEO H-LINE 1.6 AT","r",8888],["2011","HONDA INSIGHT HYBRID 1.3 AT","r",10888],["2009","TOYOTA VIOS 1.5J AT","r",16888],
+["2007","PROTON WAJA 1.6 MT","r",4888],["2011","PROTON SAGA FL EXECUTIVE 1.3 AT","r",6888],["2004","HONDA CITY IDSI 1.5 AT","r",6888],
+["2016","MITSUBISHI ATTRAGE GS 1.2 AT","r",13888],["2011","NAZA FORTE SX 1.6 AT","r",0],["2005","INOKOM MATRIX GL 1.6 AT","r",0],
+["2003","HONDA CITY IDSI 1.5 AT","r",0],["2013","PROTON EXORA BOLD CPS 1.6 AT","r",0],["2014","PROTON PERSONA ELEGANCE 1.6 AT","r",0],
+["2003","HONDA CRV 2.0 AT","b",6888],["2011","TOYOTA RUSH G 1.5 AT","b",17888],["2010","HONDA ACCORD I-VTEC VTI-L 2.0 AT","b",14888],
+["2012","TOYOTA PRIUS C 1.5 AT","b",11888],["2008","PERODUA VIVA SX 1.0 MT","b",4388],["2010","PERODUA VIVA EZ ELITE 1.0 AT","b",7888],
+["2008","HONDA STREAM 1.8 I-VTEC AT","b",15000],["2010","HYUNDAI SONATA GLS 2.0 AT","b",12888],["2012","NISSAN SYLPHY XL COMFORT 2.0 AT","b",10888],
+["2008","TOYOTA AVANZA 1.5G AT","b",12888],["2015","PROTON SUPRIMA S PREMIUM 1.6 AT","b",12888],["2006","HONDA ACCORD VTI 2.0 AT","b",9888],
+["2010","PROTON PERSONA B-LINE 1.6 AT","b",5888]
+];
+// ikut susunan RAW: 56 ready Al Falah, 30 ready Paksheikh, 11 booking Al Falah, 2 booking Paksheikh
+const coOf=i=>i<56?"AF":i<86?"PS":i<97?"AF":"PS";
+const CO={AF:"AL FALAH AUTO",PS:"PAKSHEIKH",MK:"MR KAR AUTO"};
+// gambar dari folder Drive: index RAW -> [no plate, bilangan gambar]
+const PICS={0:["AGX3600",9],12:["AFH8022",9]};
+const MPV=/EXORA|ALZA|GRANDIS|ESTIMA|ALPHARD|VELLFIRE|SERENA|AVANZA|WISH|STREAM|LIVINA|UNSER/;
+const SUV=/CRV|HRV|RUSH|TUCSON|XTRAIL|ASX|KEMBARA/;
+const HATCH=/MYVI|AXIA|VIVA|IRIZ|I10|JAZZ|KENARI|KANCIL|KELISA|GETZ|SWIFT|PRIUS C|INSIGHT|SATRIA|MATRIX/;
+const COL=["#b8bec4","#2e3a46","#8a1c1c","#f2f2ee","#3f5d7a","#5b5f62","#7a6a55","#1e4d3a"];
+const TYPE={mpv:"MPV",suv:"SUV",hatch:"Hatchback",sedan:"Sedan"};
+const cap=s=>s.toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase()).replace(/\b(Crv|Hrv|Gls|Cfe|Cps|Sx|Se|Ez|Ezi|Av|Fb|Gl|Gs|Xl|Vl|Vti-L|Vti|I-Vtec|Vtec|Idsi|Bmw|Yd|K5|I10|E90|Acr30|Iv|Fl|Flx)\b/g,m=>m.toUpperCase());
+const cars=RAW.map(([y,m,s,p],i)=>{
+  const w=m.trim().split(/\s+/);const brand=w[0];
+  const tr=/\bMT\b/.test(m)?"Manual":"Auto";
+  const cc=(m.match(/\b(\d\.\d)/)||[])[1]||"";
+  const name=cap(w.slice(1).join(" ").replace(/\s?\b(AT|MT)\b/,"").replace(/\b\d\.\d\s?/,"").trim());
+  const type=MPV.test(m)?"mpv":SUV.test(m)?"suv":HATCH.test(m)?"hatch":"sedan";
+  return {pics:PICS[i],co:coOf(i),y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p,col:COL[(i*5+brand.length)%COL.length]};
+});
+const SHAPE={
+ sedan:"M18 70 L30 52 Q36 46 48 44 L70 30 Q76 27 86 27 L132 27 Q142 27 150 33 L170 46 L196 50 Q206 52 208 62 L208 72 Q208 78 202 78 L22 78 Q16 78 18 70Z",
+ hatch:"M20 70 L26 50 Q30 44 40 42 L62 26 Q68 22 78 22 L140 22 Q152 22 160 32 L176 50 Q190 54 192 64 L192 72 Q192 78 186 78 L26 78 Q18 78 20 70Z",
+ mpv:"M16 70 L20 48 Q24 40 34 38 L52 22 Q58 16 70 16 L172 16 Q184 16 190 26 L198 46 Q206 50 206 60 L206 72 Q206 78 200 78 L22 78 Q14 78 16 70Z",
+ suv:"M16 68 L20 46 Q22 38 32 36 L50 20 Q56 14 68 14 L160 14 Q172 14 180 24 L194 42 Q206 46 206 58 L206 72 Q206 80 198 80 L22 80 Q14 80 16 68Z"};
+const WIN={sedan:"M56 44 L74 32 Q78 30 86 30 L110 30 L110 44Z M116 30 L132 30 Q140 30 146 35 L156 44 L116 44Z",
+ hatch:"M48 42 L66 28 Q70 25 78 25 L104 25 L104 42Z M110 25 L138 25 Q148 25 154 33 L162 42 L110 42Z",
+ mpv:"M40 38 L58 22 Q62 19 70 19 L100 19 L100 38Z M106 19 L140 19 L140 38 L106 38Z M146 19 L170 19 Q180 19 184 27 L190 38 L146 38Z",
+ suv:"M38 36 L56 20 Q60 17 68 17 L104 17 L104 36Z M110 17 L156 17 Q166 17 172 25 L180 36 L110 36Z"};
+const svg=c=>{const x=c.type==="sedan"?[56,168]:c.type==="hatch"?[52,160]:[54,170];
+ return `<svg viewBox="0 0 224 100" aria-hidden="true"><ellipse cx="112" cy="88" rx="104" ry="6" fill="#0002"/>
+ <path d="${SHAPE[c.type]}" fill="${c.col}" stroke="#0004" stroke-width="1"/>
+ <path d="${WIN[c.type]}" fill="#9fc3d8" opacity=".9"/>
+ <path d="M24 60 L204 60" stroke="#fff5" stroke-width="2"/>
+ ${x.map(cx=>`<circle cx="${cx}" cy="78" r="13" fill="#1b1d1f"/><circle cx="${cx}" cy="78" r="6" fill="#9aa0a6"/>`).join("")}</svg>`;};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rm=n=>"RM "+n.toLocaleString("en-MY");
+const gal=c=>{const [p,k]=c.pics;return `<div class="gal">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="${esc(c.bname+" "+c.name)} gambar ${j+1}" loading="lazy" decoding="async">`).join("")}</div><span class="cnt">1/${k}</span><button class="nav l" aria-label="Gambar sebelum">‹</button><button class="nav r" aria-label="Gambar seterusnya">›</button>`};
+const card=c=>`<article class="car">
+  <div class="pic">${c.pics?gal(c):svg(c)}<span class="pill ${c.s==="r"?"ready":"book"}">${c.s==="r"?"Ready":"Booking"}</span>${c.pics?"":'<span class="ph">Gambar akan datang</span>'}</div>
+  <div class="info"><span class="co">${CO[c.co]}</span>
+  <h2>${esc(c.bname)} ${esc(c.name)}</h2>
+  <div class="spec">${esc(c.y)}<i>•</i>${esc(c.tr)}${c.cc?`<i>•</i>${esc(c.cc)}L`:""}<i>•</i>${TYPE[c.type]}</div>
+  ${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
+ </article>`;
+const $=id=>document.getElementById(id);
+const n=s=>cars.filter(c=>c.s===s).length;
+$("stats").innerHTML=`<div><b>${n("r")}</b><span>ready</span></div><div><b>${n("b")}</b><span>booking</span></div><div><b>${cars.filter(c=>c.p&&c.p<10000).length}</b><span>bawah RM10k</span></div>`;
+[...new Set(cars.map(c=>c.brand))].sort().forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=cap(b);$("brand").appendChild(o)});
+const F={price:"",type:"",st:""};
+const LBL={price:{"10":"Bawah RM10k","20":"Bawah RM20k","20+":"RM20k ke atas"},type:TYPE,st:{r:"Ready",b:"Booking"}};
+const okPrice=c=>!F.price||(F.price==="20+"?c.p>=20000:c.p>0&&c.p<+F.price*1000);
+const render=()=>{
+ const q=$("q").value.trim().toUpperCase(),b=$("brand").value,so=$("sort").value;
+ let l=cars.filter(c=>okPrice(c)&&(!F.type||c.type===F.type)&&(!F.st||c.s===F.st)&&(!b||c.brand===b)&&(!q||(c.brand+" "+c.name.toUpperCase()+" "+c.y).includes(q)));
+ const pv=c=>c.p||1e9;
+ const cmp=so==="plo"?(a,z)=>pv(a)-pv(z):so==="phi"?(a,z)=>z.p-a.p:so==="new"?(a,z)=>z.yr-a.yr:(a,z)=>a.yr-z.yr;
+ l.sort((a,z)=>(z.pics?1:0)-(a.pics?1:0)||cmp(a,z));
+ $("grid").innerHTML=l.map(card).join("");$("empty").hidden=l.length>0;
+ $("count").textContent=l.length+" kereta";
+ document.querySelectorAll(".chips").forEach(g=>g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===F[g.dataset.k])));
+ const act=Object.keys(F).filter(k=>F[k]).map(k=>`<button class="tag" data-k="${k}">${esc(LBL[k][F[k]])} ✕</button>`);
+ if(b)act.push(`<button class="tag" data-k="brand">${esc(cap(b))} ✕</button>`);
+ $("active").innerHTML=act.join("");$("fn").textContent=act.length||"";
+};
+const toggle=o=>{$("panel").classList.toggle("open",o);$("fbtn").setAttribute("aria-expanded",o)};
+$("fbtn").addEventListener("click",()=>toggle(!$("panel").classList.contains("open")));
+$("done").addEventListener("click",()=>{toggle(false);$("grid").scrollIntoView({behavior:"smooth",block:"start"})});
+$("reset").addEventListener("click",()=>{for(const k in F)F[k]="";$("brand").value="";render()});
+$("active").addEventListener("click",e=>{const t=e.target.closest(".tag");if(!t)return;if(t.dataset.k==="brand")$("brand").value="";else F[t.dataset.k]="";render()});
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;F[g.dataset.k]=t.dataset.v;render()}));
+$("q").addEventListener("input",render);$("brand").addEventListener("change",render);$("sort").addEventListener("change",render);
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".nav");if(!b)return;const g=b.parentNode.querySelector(".gal");g.scrollBy({left:(b.classList.contains("r")?1:-1)*g.clientWidth,behavior:"smooth"})});
+$("grid").addEventListener("scroll",e=>{const g=e.target;if(!g.classList||!g.classList.contains("gal"))return;const n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth)+1;g.parentNode.querySelector(".cnt").textContent=i+"/"+n},true);
+render();
+}
+</script>
+</body>
+</html>

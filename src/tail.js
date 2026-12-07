@@ -16,9 +16,9 @@ const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 const SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>';
 const link=c=>location.origin+location.pathname+"#k="+c.key;
 const waMsg=c=>`Salam, saya berminat dengan ${c.bname} ${c.name} (${c.y}, ${c.tr}${c.cc?" "+c.cc+"L":""}) ${c.p?"harga "+rm(c.p):""} dari ${CO[c.co]}. Masih ada? ${link(c)}`;
-const waGo=(c,n)=>window.open("https://wa.me/"+(n||"")+"?text="+encodeURIComponent(waMsg(c)),"_blank","noopener");
+const waGo=(c,n)=>window.open("https://wa.me/"+(n||"")+"?text="+encodeURIComponent(c?waMsg(c):"Salam, saya nak tanya pasal kereta dalam katalog. "+location.origin+location.pathname),"_blank","noopener");
 const waPick=c=>{if(STAFF.length<2){waGo(c,STAFF[0]&&STAFF[0].wa);return}
- const p=$("pick");p.innerHTML=`<h3>Pilih staff untuk WhatsApp</h3><p class="mute">${esc(c.bname+" "+c.name)} · semua staff boleh bantu</p>${STAFF.map((s,i)=>`<button class="staff" data-i="${i}">${WAI}<span>${esc(s.name||"Staff "+(i+1))}</span><small>${esc(s.wa.replace(/^6/,"").replace(/^(\d{3})(\d+)$/,"$1-$2"))}</small></button>`).join("")}<button class="link" data-x>Batal</button>`;
+ const p=$("pick");p.innerHTML=`<h3>Pilih staff untuk WhatsApp</h3><p class="mute">${c?esc(c.bname+" "+c.name)+" · ":""}semua staff boleh bantu</p>${STAFF.map((s,i)=>`<button class="staff" data-i="${i}">${WAI}<span>${esc(s.name||"Staff "+(i+1))}</span><small>${esc(s.wa.replace(/^6/,"").replace(/^(\d{3})(\d+)$/,"$1-$2"))}</small></button>`).join("")}<button class="link" data-x>Batal</button>`;
  p.onclick=e=>{const b=e.target.closest(".staff");if(b){waGo(c,STAFF[+b.dataset.i].wa);p.close()}else if(e.target.closest("[data-x]")||e.target===p)p.close()};p.showModal()};
 const share=async c=>{const u=link(c),t=`${c.bname} ${c.name} ${c.y}${c.p?" · "+rm(c.p):""}`;
  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e.name==="AbortError")return}}
@@ -79,8 +79,8 @@ document.addEventListener("scroll",e=>{const g=e.target;if(g.classList&&g.classL
 render();
 $("fnotice").innerHTML=noticeHTML();
 $("upd").textContent="Stok dikemas kini "+UPDATED;
-{const L=LOC||{},f=$("loc");if(L.address||L.maps||L.waze||L.hours){f.innerHTML=`<h3>Lawati kami</h3>${L.address?`<p>${esc(L.address)}</p>`:""}${L.hours?`<p class="mute">Waktu buka: ${esc(L.hours)}</p>`:""}<div class="acts">${L.maps?`<a class="abtn" href="${esc(L.maps)}" target="_blank" rel="noopener">Google Maps</a>`:""}${L.waze?`<a class="abtn" href="${esc(L.waze)}" target="_blank" rel="noopener">Waze</a>`:""}${STAFF.length?`<button class="abtn wa" id="wa-gen">${WAI} WhatsApp kami</button>`:""}</div>`;f.hidden=false;
- const g=$("wa-gen");if(g)g.onclick=()=>window.open("https://wa.me/"+STAFF[0].wa,"_blank","noopener")}}
+{const L=LOC||{},f=$("loc");if(L.address||L.maps||L.waze||L.hours){f.innerHTML=`<h3>Lawati kami</h3>${L.name?`<p><b>${esc(L.name)}</b></p>`:""}${L.address?`<p>${esc(L.address)}</p>`:""}${L.phone?`<p>Tel: <a href="tel:${esc(L.phone.replace(/\D/g,""))}">${esc(L.phone)}</a></p>`:""}${L.hours?`<p class="mute">Waktu operasi: ${esc(L.hours)}</p>`:""}<div class="acts">${L.maps?`<a class="abtn" href="${esc(L.maps)}" target="_blank" rel="noopener">Google Maps</a>`:""}${L.waze?`<a class="abtn" href="${esc(L.waze)}" target="_blank" rel="noopener">Waze</a>`:""}${STAFF.length?`<button class="abtn wa" id="wa-gen">${WAI} WhatsApp kami</button>`:""}${L.instagram?`<a class="abtn" href="${esc(L.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}</div>`;f.hidden=false;
+ const g=$("wa-gen");if(g)g.onclick=()=>waPick(null)}}
 const fromHash=()=>{const m=location.hash.match(/k=([0-9a-f]{6})/);if(!m)return;const c=cars.find(x=>x.key===m[1]);if(c)openDt(c)};
 fromHash();window.addEventListener("hashchange",fromHash);
 }

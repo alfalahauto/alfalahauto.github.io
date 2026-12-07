@@ -156,6 +156,7 @@ dialog.pick::backdrop{background:#000a}.pick h3{margin:0 0 4px;font:800 18px Arc
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:no-preference){.car{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 .abtn .ico{height:20px;width:auto;flex:none;display:inline-block;vertical-align:middle}
+.chips.quick{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.chips.quick .chip{flex:1 0 auto;white-space:nowrap;min-height:36px;padding:0 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -175,6 +176,7 @@ dialog.pick::backdrop{background:#000a}.pick h3{margin:0 0 4px;font:800 18px Arc
       <input id="q" type="search" placeholder="Cari Myvi, Vios, 2014…" aria-label="Cari kereta"></label>
     <button class="btn" id="fbtn" aria-expanded="false" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="t">Tapis</span><span class="n" id="fn"></span></button>
   </div>
+  <div class="chips quick" data-k="price" aria-label="Tapis harga"><button class="chip" data-v="5">Bawah 5k</button><button class="chip" data-v="10">Bawah 10k</button><button class="chip" data-v="15">Bawah 15k</button><button class="chip" data-v="20">Bawah 20k</button></div>
   <div class="active" id="active"></div>
   <div class="panel" id="panel">
     <div class="grp"><h3>Bajet</h3><div class="chips" data-k="price">

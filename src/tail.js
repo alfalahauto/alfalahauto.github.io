@@ -4,7 +4,6 @@ const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}"
   <div class="info"><span class="co">${CO[c.co]}</span>
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
   <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""} <i>•</i> ${TYPE[c.type]}</div>
-  <div class="feat">${c.d.length?c.d.slice(0,2).map(x=>`<span>${esc(cap(x))}</span>`).join("")+(c.d.length>2?`<span class="more">+${c.d.length-2}</span>`:""):'<span class="none">Tekan untuk butiran</span>'}</div>
   <div class="prow">${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}<button class="wa-mini" data-wa="${c.id}" aria-label="WhatsApp tentang kereta ini">${WAI}</button></div></div>
  </article>`;
 const STN={r:"Ready",b:"Booking"};
@@ -49,7 +48,8 @@ const n=s=>cars.filter(c=>c.s===s).length;
 $("stats").innerHTML=`<div><b>${n("r")}</b><span>ready</span></div><div><b>${n("b")}</b><span>booking</span></div><div><b>${cars.filter(c=>c.p&&c.p<10000).length}</b><span>bawah RM10k</span></div>`;
 [...new Set(cars.map(c=>c.brand))].sort().forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=cap(b);$("brand").appendChild(o)});
 const F={price:"",type:"",st:""};
-const LBL={price:{"10":"Bawah RM10k","20":"Bawah RM20k","20+":"RM20k ke atas"},type:TYPE,st:{r:"Ready",b:"Booking"}};
+const QP=["5","10","15","20"];
+const LBL={price:{"5":"Bawah RM5k","10":"Bawah RM10k","15":"Bawah RM15k","20":"Bawah RM20k","20+":"RM20k ke atas"},type:TYPE,st:{r:"Ready",b:"Booking"}};
 const okPrice=c=>!F.price||(F.price==="20+"?c.p>=20000:c.p>0&&c.p<+F.price*1000);
 const render=()=>{
  const q=$("q").value.trim().toUpperCase(),b=$("brand").value,so=$("sort").value;
@@ -60,7 +60,7 @@ const render=()=>{
  $("grid").innerHTML=l.map(card).join("");$("empty").hidden=l.length>0;
  $("count").textContent=l.length+" kereta";
  document.querySelectorAll(".chips").forEach(g=>g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===F[g.dataset.k])));
- const act=Object.keys(F).filter(k=>F[k]).map(k=>`<button class="tag" data-k="${k}">${esc(LBL[k][F[k]])} ✕</button>`);
+ const act=Object.keys(F).filter(k=>F[k]&&!(k==="price"&&QP.includes(F[k]))).map(k=>`<button class="tag" data-k="${k}">${esc(LBL[k][F[k]])} ✕</button>`);
  if(b)act.push(`<button class="tag" data-k="brand">${esc(cap(b))} ✕</button>`);
  $("active").innerHTML=act.join("");$("fn").textContent=act.length||"";
 };
@@ -69,7 +69,7 @@ $("fbtn").addEventListener("click",()=>toggle(!$("panel").classList.contains("op
 $("done").addEventListener("click",()=>{toggle(false);$("grid").scrollIntoView({behavior:"smooth",block:"start"})});
 $("reset").addEventListener("click",()=>{for(const k in F)F[k]="";$("brand").value="";render()});
 $("active").addEventListener("click",e=>{const t=e.target.closest(".tag");if(!t)return;if(t.dataset.k==="brand")$("brand").value="";else F[t.dataset.k]="";render()});
-document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;F[g.dataset.k]=t.dataset.v;render()}));
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;const k=g.dataset.k;F[k]=g.classList.contains("quick")&&F[k]===t.dataset.v?"":t.dataset.v;render()}));
 $("q").addEventListener("input",render);$("brand").addEventListener("change",render);$("sort").addEventListener("change",render);
 const slide=(b)=>{const g=b.parentNode.querySelector(".gal");g.scrollBy({left:(b.classList.contains("r")?1:-1)*g.clientWidth,behavior:"smooth"})};
 $("grid").addEventListener("click",e=>{const w=e.target.closest(".wa-mini");if(w){e.stopPropagation();waPick(cars[+w.dataset.wa]);return}const b=e.target.closest(".nav");if(b){slide(b);return}const a=e.target.closest(".car");if(a)openDt(cars[+a.dataset.id])});

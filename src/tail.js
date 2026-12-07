@@ -18,18 +18,20 @@ const link=c=>location.origin+location.pathname+"#k="+c.key;
 const waMsg=c=>`Salam, saya berminat dengan ${c.bname} ${c.name} (${c.y}, ${c.tr}${c.cc?" "+c.cc+"L":""}) ${c.p?"harga "+rm(c.p):""} dari ${CO[c.co]}. Masih ada? ${link(c)}`;
 const waGo=(c,n)=>window.open("https://wa.me/"+(n||"")+"?text="+encodeURIComponent(waMsg(c)),"_blank","noopener");
 const waPick=c=>{if(STAFF.length<2){waGo(c,STAFF[0]&&STAFF[0].wa);return}
- const p=$("pick");p.innerHTML=`<h3>Pilih staff untuk WhatsApp</h3><p class="mute">${esc(c.bname+" "+c.name)} · semua staff boleh bantu</p>${STAFF.map((s,i)=>`<button class="staff" data-i="${i}">${WAI}<span>${esc(s.name||"Staff "+(i+1))}</span></button>`).join("")}<button class="link" data-x>Batal</button>`;
+ const p=$("pick");p.innerHTML=`<h3>Pilih staff untuk WhatsApp</h3><p class="mute">${esc(c.bname+" "+c.name)} · semua staff boleh bantu</p>${STAFF.map((s,i)=>`<button class="staff" data-i="${i}">${WAI}<span>${esc(s.name||"Staff "+(i+1))}</span><small>${esc(s.wa.replace(/^6/,"").replace(/^(\d{3})(\d+)$/,"$1-$2"))}</small></button>`).join("")}<button class="link" data-x>Batal</button>`;
  p.onclick=e=>{const b=e.target.closest(".staff");if(b){waGo(c,STAFF[+b.dataset.i].wa);p.close()}else if(e.target.closest("[data-x]")||e.target===p)p.close()};p.showModal()};
 const share=async c=>{const u=link(c),t=`${c.bname} ${c.name} ${c.y}${c.p?" · "+rm(c.p):""}`;
  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(u);toast("Link disalin")}catch{prompt("Salin link ini:",u)}};
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const noticeHTML=()=>NOTICE.length?`<div class="notice"><b>⚠ MAKLUMAN PENTING ⚠</b>${NOTICE.map(x=>`<p>✔ ${esc(x)}</p>`).join("")}</div>`:"";
 const openDt=c=>{const d=$("dt");
  d.innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="dgrid"><div class="media">${big(c)}</div><div class="body">
  <div class="top"><span class="co">${CO[c.co]}</span><span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span></div>
  <h2>${esc(c.bname)} ${esc(c.name)}</h2>
  <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  <div class="acts"><button class="abtn wa" data-wa="${c.id}">${WAI} WhatsApp</button><button class="abtn sh" data-sh="${c.id}">${SHI} Kongsi</button></div>
+ ${noticeHTML()}
  <h3>Spesifikasi</h3>
  <div class="specs">${row("y","Tahun",c.y)}${row("t","Transmisi",c.tr)}${c.cc?row("e","Enjin",c.cc+"L"):""}${row("k","Jenis",TYPE[c.type])}${row("b","Jenama",c.bname)}${row("s","Status",STN[c.s])}</div>
  <h3>Kelebihan</h3>
@@ -75,6 +77,7 @@ dt.addEventListener("click",e=>{if(e.target===dt||e.target.closest(".x")){dt.clo
 dt.addEventListener("keydown",e=>{const g=dt.querySelector(".gal");if(!g)return;if(e.key==="ArrowRight")g.scrollBy({left:g.clientWidth,behavior:"smooth"});if(e.key==="ArrowLeft")g.scrollBy({left:-g.clientWidth,behavior:"smooth"})});
 document.addEventListener("scroll",e=>{const g=e.target;if(g.classList&&g.classList.contains("gal"))sync(g)},true);
 render();
+$("fnotice").innerHTML=noticeHTML();
 $("upd").textContent="Stok dikemas kini "+UPDATED;
 {const L=LOC||{},f=$("loc");if(L.address||L.maps||L.waze||L.hours){f.innerHTML=`<h3>Lawati kami</h3>${L.address?`<p>${esc(L.address)}</p>`:""}${L.hours?`<p class="mute">Waktu buka: ${esc(L.hours)}</p>`:""}<div class="acts">${L.maps?`<a class="abtn" href="${esc(L.maps)}" target="_blank" rel="noopener">Google Maps</a>`:""}${L.waze?`<a class="abtn" href="${esc(L.waze)}" target="_blank" rel="noopener">Waze</a>`:""}${STAFF.length?`<button class="abtn wa" id="wa-gen">${WAI} WhatsApp kami</button>`:""}</div>`;f.hidden=false;
  const g=$("wa-gen");if(g)g.onclick=()=>window.open("https://wa.me/"+STAFF[0].wa,"_blank","noopener")}}

@@ -36,6 +36,7 @@ data = ("// Dijana oleh build.py dari data/stock.json — jangan edit terus\n"
         "const RAW = " + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ";\n"
         "const STAFF = " + json.dumps(staff, ensure_ascii=False) + ";\n"
         "const LOC = " + json.dumps(loc, ensure_ascii=False) + ";\n"
+        "const NOTICE = " + json.dumps(contact.get("notice", []), ensure_ascii=False) + ";\n"
         "const UPDATED = " + json.dumps(today.strftime('%-d %b %Y')) + ";\n")
 core = open(P('src', 'core.js'), encoding='utf-8').read().replace('/*@@DATA@@*/', data)
 html = open(P('src', 'top.html'), encoding='utf-8').read() + core + open(P('src', 'tail.js'), encoding='utf-8').read()

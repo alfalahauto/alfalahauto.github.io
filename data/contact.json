@@ -1,5 +1,43 @@
 {
  "_nota": "Isi nombor WhatsApp staff (format 60123456789), alamat, link Google Maps/Waze dan waktu buka. Kosongkan jika belum ada.",
- "staff": [],
- "location": {"address": "", "maps": "", "waze": "", "hours": ""}
+ "staff": [
+  {
+   "name": "Fazrul",
+   "wa": "60187644145"
+  },
+  {
+   "name": "Daus",
+   "wa": "60139761994"
+  },
+  {
+   "name": "Irfan",
+   "wa": "60199744252"
+  },
+  {
+   "name": "Rosli",
+   "wa": "60137951873"
+  },
+  {
+   "name": "Aidid",
+   "wa": "60168883877"
+  },
+  {
+   "name": "Farhan",
+   "wa": "601158892786"
+  },
+  {
+   "name": "Akmal",
+   "wa": "60172727226"
+  }
+ ],
+ "location": {
+  "address": "",
+  "maps": "",
+  "waze": "",
+  "hours": ""
+ },
+ "notice": [
+  "Semua bayaran (bank in / transfer) mestilah dibuat ke akaun rasmi: AL FALAH AUTO ENTERPRISE, PAKSHEIKH ENTERPRISE, MR KAR AUTO sahaja",
+  "Untuk bayaran tunai (Cash), wajib dibuat di pejabat kami dan pelanggan mesti menerima resit rasmi"
+ ]
 }

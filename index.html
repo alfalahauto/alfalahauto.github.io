@@ -80,7 +80,7 @@ main{padding:16px 0 40px}
 .car h2{font:700 17px/1.25 Archivo,sans-serif;margin:2px 0 4px}
 .car h2 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:2px}
 .spec{font-size:13px;color:var(--mute)}
-.spec i{font-style:normal;margin:0 5px;opacity:.5}
+.spec i{font-style:normal;margin:0 1px;opacity:.5}
 .pr{margin-top:auto;padding-top:10px;font:800 22px/1 Archivo,sans-serif;color:var(--redd);white-space:nowrap}
 .pr.na{font:600 14px Inter,sans-serif;color:var(--mute)}
 .pr small{font:500 11px Inter,sans-serif;color:var(--mute);margin-left:4px}
@@ -93,7 +93,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
  .btn .t{display:none}.ph{display:none}}
 .car{cursor:pointer;transition:transform .15s,box-shadow .15s}.car:hover{transform:translateY(-2px);box-shadow:0 6px 22px #0000001f}
 .car:focus-visible{outline:3px solid var(--redd);outline-offset:2px}
-.feat{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.feat span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--pic);color:var(--ink)}
+.feat{display:flex;flex-wrap:nowrap;gap:5px;margin:8px 0 2px;height:24px;overflow:hidden}.feat span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#16a34a1a;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:18px}.feat span.more{background:var(--pic);color:var(--mute);flex:none}.feat span.none{background:var(--pic);color:var(--mute);font-weight:500}
 .more{font-size:12px;font-weight:600;color:var(--redd);margin-top:8px}
 dialog.dt{padding:0;border:0;border-radius:18px;width:min(940px,100vw - 24px);max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);overflow:auto}
 dialog.dt::backdrop{background:#000c}
@@ -171,128 +171,126 @@ dialog.dt::backdrop{background:#000c}
 <script>
 {
 // Data: STOCK KERETA 2026 (READY & ONGOING sahaja; SOLD tak masuk), dikemas kini 7 Dis 2026
-// [syarikat, tahun, model, status r=ready b=booking, harga (0 = belum ada), no plate jika ada gambar]
+// [syarikat, tahun, model, status r/b, harga (INFO BODY CASH, jika tiada guna sheet), no plate jika ada gambar, ciri dari INFO]
 const RAW = [
-["AF", "2003", "HONDA CRV 2.0 AT", "b", 6888],
-["AF", "2008", "MITSUBISHI GRANDIS 2.4 AT", "r", 12999, "AGX3600"],
-["AF", "2013", "KIA CERATO YD 1.6 AT", "r", 13888],
-["AF", "2012", "PROTON EXORA BOLD CPS 1.6 MT", "r", 9888],
-["AF", "2011", "TOYOTA RUSH G 1.5 AT", "b", 17888],
-["AF", "2010", "HONDA ACCORD I-VTEC VTI-L 2.0 AT", "b", 14888],
-["AF", "2012", "TOYOTA PRIUS C 1.5 AT", "b", 11888],
-["AF", "2010", "TOYOTA VIOS 1.5 G AT", "r", 18888],
-["AF", "2013", "KIA OPTIMA K5 2.0 AT", "r", 17888],
-["AF", "2012", "INOKOM I10 1.2 AT", "r", 6888],
-["AF", "2012", "PROTON PREVE CFE PREMIUM 1.6 AT", "r", 9888],
-["AF", "2012", "HONDA CIVIC FB HYBRID 1.5 AT", "r", 16888],
-["AF", "2007", "BMW 320I E90 2.0 AT", "r", 10888],
-["AF", "2005", "TOYOTA VIOS G 1.5 AT", "r", 11888],
-["AF", "2015", "PERODUA AXIA G 1.0 AT", "r", 13888],
-["AF", "2012", "HONDA INSIGHT HYBRID 1.3 AT", "r", 11888],
-["AF", "2005", "HONDA CIVIC ES 1.7 AT", "r", 8888, "AFH8022"],
-["AF", "2012", "PEUGEOT 508 PREMIUM 1.6 AT", "r", 10888],
-["AF", "2015", "PROTON IRIZ 1.3 AT", "r", 11888],
-["AF", "2006", "PERODUA MYVI EZI 1.3 AT", "r", 8999],
-["AF", "2014", "PERODUA VIVA EZ 1.0 AT", "r", 8888],
-["AF", "2016", "HONDA HRV 1.8 V AT", "b", 36888],
-["AF", "2012", "TOYOTA ALTIS 1.8E AT", "r", 19888],
-["AF", "2016", "PERODUA MYVI G 1.3 AT", "r", 17888],
-["AF", "2011/2018", "TOYOTA WISH X 1.8 AT", "r", 31888],
-["AF", "2013", "PERODUA VIVA EZ 1.0 AT", "r", 7888],
-["AF", "2001", "PERODUA KEMBARA EZ 1.3 AT", "r", 9888],
-["AF", "2005", "HONDA JAZZ VTEC 1.5 AT", "r", 15888],
-["AF", "2008", "TOYOTA VIOS J 1.5 MT", "r", 15888],
-["AF", "2011", "NAZA FORTE SX 1.6 AT", "r", 9888],
-["AF", "2011", "PROTON PERSONA H-LINE 1.6 AT", "r", 6888],
-["AF", "2009", "PERODUA MYVI SE 2 1.3 AT", "r", 12888],
-["AF", "2008", "HONDA STREAM 1.8 I-VTEC AT", "b", 15000],
-["AF", "2006", "PERODUA KENARI EURO 1.0 AT", "r", 6888],
-["AF", "2012", "PROTON SAGA FLX EXECUTIVE 1.3 AT", "r", 7888],
-["AF", "2010", "PERODUA ALZA SX 1.5 AT", "r", 11888],
-["AF", "2008", "NISSAN GRAND LIVINA 1.8 AT", "b", 8888],
-["AF", "2002", "NISSAN SENTRA 1.6 AT", "r", 3888],
-["AF", "2015", "NISSAN SYLPHY XL COMFORT 2.0 AT", "r", 14888],
-["AF", "2006", "HONDA CITY VTEC 1.5 AT", "r", 7888],
-["AF", "2010", "HYUNDAI SONATA GLS 2.0 AT", "b", 12888],
-["AF", "2010", "PROTON EXORA CPS M-LINE 1.6 AT", "r", 7888],
-["AF", "2013", "TOYOTA AVANZA 1.5G AT", "r", 21888],
-["AF", "2013", "PROTON PREVE EXECUTIVE 1.6 AT", "r", 8888],
-["AF", "2014", "PROTON SAGA FLX 1.3 AT", "r", 8888],
-["AF", "2014", "PROTON SAGA FLX 1.3 MT", "r", 5888],
-["AF", "2010", "NISSAN GRAND LIVINA 1.8 AT", "r", 11888],
-["AF", "2013", "HONDA CITY 1.5E AT", "r", 17888],
-["AF", "2001", "PROTON WIRA GL 1.5 MT", "r", 4888],
-["AF", "2006", "HONDA STREAM IV 2.0 AT", "r", 13888],
-["AF", "2012", "NISSAN SYLPHY XL COMFORT 2.0 AT", "b", 10888],
-["AF", "2011", "NISSAN SYLPHY COMFORT 2.0 AT", "r", 9888],
-["AF", "2014", "PERODUA ALZA AV 1.5 MT", "r", 15888],
-["AF", "2012", "PROTON INSPIRA 2.0 AT", "r", 20888],
-["AF", "2007", "NISSAN LATIO SPORT 1.6 AT", "r", 7888],
-["AF", "2008", "TOYOTA AVANZA 1.5G AT", "b", 12888],
-["AF", "2008", "TOYOTA AVANZA 1.3E MT", "r", 9888],
-["AF", "2002", "TOYOTA ESTIMA ACR30 2.4 AT", "r", 15888],
-["AF", "2016", "PERODUA ALZA SX 1.5 MT", "r", 15888],
-["AF", "2015", "PROTON SUPRIMA S PREMIUM 1.6 AT", "b", 12888],
-["AF", "2003/2007", "TOYOTA ALPHARD X 2.4 AT", "r", 25888],
-["AF", "2014", "NISSAN ALMERA VL 1.5 AT", "r", 12888],
-["AF", "2010", "TOYOTA COROLLA ALTIS 1.8 G AT", "r", 15888],
-["AF", "2014", "HYUNDAI SONATA GLS 2.0 AT", "r", 0],
-["AF", "2008", "TOYOTA VIOS 1.5G AT", "r", 0],
-["AF", "2010", "NISSAN LATIO SPORT 1.6 AT", "r", 0],
-["PS", "2013", "INOKOM ELANTRA GLS 1.6 AT", "r", 14888],
-["PS", "2015", "PROTON SAGA FLX STANDARD 1.3 AT", "r", 8888],
-["PS", "2005", "PERODUA MYVI EZI 1.3 AT", "r", 10888],
-["PS", "2012", "PROTON EXORA BOLD CFE PREMIUM 1.6 AT", "r", 10888],
-["PS", "2016", "PROTON IRIZ STANDARD 1.3 AT", "r", 11888],
-["PS", "2012", "PROTON SAGA FL EXECUTIVE 1.6 AT", "r", 7888],
-["PS", "2012", "HYUNDAI SONATA GLS 2.0 AT", "r", 13888],
-["PS", "2019", "PROTON SAGA 1.3 PREMIUM AT", "r", 16888],
-["PS", "2011", "NISSAN GRAND LIVINA COMFORT 1.6 AT", "r", 11888],
-["PS", "2020", "PROTON PERSONA STANDARD 1.6 AT", "r", 15888],
-["PS", "2006", "HONDA ACCORD VTI 2.0 AT", "b", 9888],
-["PS", "2011", "PERODUA MYVI 1.5 SE AT", "r", 15888],
-["PS", "2013", "NISSAN ALMERA V 1.5 AT", "r", 0],
-["PS", "2007", "PERODUA MYVI EZ 1.3 AT", "r", 9888],
-["PS", "2011", "PERODUA MYVI EZ 1.3 AT", "r", 9888],
-["PS", "2008", "PERODUA MYVI EZ 1.3 AT", "r", 9888],
-["PS", "2010", "PROTON PERSONA B-LINE 1.6 AT", "b", 5888],
-["PS", "2011", "NISSAN SENTRA SPORT COMFORT 1.6 AT", "r", 7888],
-["PS", "2004", "TOYOTA VIOS G 1.5 AT", "r", 11888],
-["PS", "2014", "PROTON PREVE EXECUTIVE 1.6 AT", "r", 10888],
-["PS", "2008", "PROTON SATRIA NEO H-LINE 1.6 AT", "r", 8888],
-["PS", "2011", "HONDA INSIGHT HYBRID 1.3 AT", "r", 10888],
-["PS", "2009", "TOYOTA VIOS 1.5J AT", "r", 16888],
-["PS", "2007", "PROTON WAJA 1.6 MT", "r", 4888],
-["PS", "2011", "PROTON SAGA FL EXECUTIVE 1.3 AT", "r", 6888],
-["PS", "2004", "HONDA CITY IDSI 1.5 AT", "r", 6888],
-["PS", "2016", "MITSUBISHI ATTRAGE GS 1.2 AT", "r", 13888],
-["PS", "2011", "NAZA FORTE SX 1.6 AT", "r", 0],
-["PS", "2005", "INOKOM MATRIX GL 1.6 AT", "r", 0],
-["PS", "2003", "HONDA CITY IDSI 1.5 AT", "r", 0],
-["PS", "2013", "PROTON EXORA BOLD CPS 1.6 AT", "r", 0],
-["PS", "2014", "PROTON PERSONA ELEGANCE 1.6 AT", "r", 0],
-["MK", "2006", "HONDA CITY VTEC 1.5 AT", "r", 6888],
-["MK", "2013", "PROTON PERSONA 1.6 L MT", "r", 5888]
+["AF", "2003", "HONDA CRV 2.0 AT", "b", 6888, 0, []],
+["AF", "2008", "MITSUBISHI GRANDIS 2.4 AT", "r", 11888, "AGX3600", ["NEW PAINT", "FULL LEATHER SEAT"]],
+["AF", "2013", "KIA CERATO YD 1.6 AT", "r", 13888, 0, []],
+["AF", "2012", "PROTON EXORA BOLD CPS 1.6 MT", "r", 9388, 0, []],
+["AF", "2011", "TOYOTA RUSH G 1.5 AT", "b", 17888, 0, []],
+["AF", "2010", "HONDA ACCORD I-VTEC VTI-L 2.0 AT", "b", 14888, 0, []],
+["AF", "2012", "TOYOTA PRIUS C 1.5 AT", "b", 11888, 0, []],
+["AF", "2010", "TOYOTA VIOS 1.5 G AT", "r", 18888, 0, ["FULL LEATHER SEAT", "CAMERA 360", "ANDROID PLAYER(SOUNDSTREAM)", "SPEAKER TWEETER SOUNDSTREAM"]],
+["AF", "2013", "KIA OPTIMA K5 2.0 AT", "r", 17888, 0, []],
+["AF", "2012", "INOKOM I10 1.2 AT", "r", 6888, 0, ["ORIGINAL CONDITION"]],
+["AF", "2012", "PROTON PREVE CFE PREMIUM 1.6 AT", "r", 9888, 0, ["PREMIUM TURBO", "LEATHER SEAT", "ANDROID PLAYER", "NEW PAINT", "READY PUSPAKOM (EXP 02/03/27)"]],
+["AF", "2012", "HONDA CIVIC FB HYBRID 1.5 AT", "r", 16888, 0, []],
+["AF", "2007", "BMW 320I E90 2.0 AT", "r", 10888, 0, []],
+["AF", "2005", "TOYOTA VIOS G 1.5 AT", "r", 10888, 0, ["NEW PAINT", "INTERIOR CUN"]],
+["AF", "2015", "PERODUA AXIA G 1.0 AT", "r", 13888, 0, []],
+["AF", "2012", "HONDA INSIGHT HYBRID 1.3 AT", "r", 11888, 0, ["HYBRID"]],
+["AF", "2005", "HONDA CIVIC ES 1.7 AT", "r", 7888, "AFH8022", ["ORIGINAL CONDITION"]],
+["AF", "2012", "PEUGEOT 508 PREMIUM 1.6 AT", "r", 10888, 0, []],
+["AF", "2015", "PROTON IRIZ 1.3 AT", "r", 11888, 0, []],
+["AF", "2006", "PERODUA MYVI EZI 1.3 AT", "r", 8999, 0, ["DVD PLAYER"]],
+["AF", "2014", "PERODUA VIVA EZ 1.0 AT", "r", 8888, 0, ["ORIGINAL CONDITION"]],
+["AF", "2016", "HONDA HRV 1.8 V AT", "b", 36888, 0, []],
+["AF", "2012", "TOYOTA ALTIS 1.8E AT", "r", 17888, 0, ["ANDROID PLAYER", "REVERSE CAMERA", "CONDITION TIP TOP", "REAR MONITOR"]],
+["AF", "2016", "PERODUA MYVI G 1.3 AT", "r", 17888, 0, []],
+["AF", "2011/2018", "TOYOTA WISH X 1.8 AT", "r", 30888, 0, ["CONDITION TIPTOP", "DVD PLAYER", "NEW PAINT"]],
+["AF", "2013", "PERODUA VIVA EZ 1.0 AT", "r", 7888, 0, []],
+["AF", "2001", "PERODUA KEMBARA EZ 1.3 AT", "r", 9888, 0, []],
+["AF", "2005", "HONDA JAZZ VTEC 1.5 AT", "r", 15888, 0, []],
+["AF", "2008", "TOYOTA VIOS J 1.5 MT", "r", 15888, 0, []],
+["AF", "2011", "NAZA FORTE SX 1.6 AT", "r", 9888, 0, []],
+["AF", "2011", "PROTON PERSONA H-LINE 1.6 AT", "r", 6888, 0, []],
+["AF", "2009", "PERODUA MYVI SE 2 1.3 AT", "r", 12888, 0, []],
+["AF", "2008", "HONDA STREAM 1.8 I-VTEC AT", "b", 15000, 0, []],
+["AF", "2006", "PERODUA KENARI EURO 1.0 AT", "r", 6888, 0, ["ORIGINAL CONDITION"]],
+["AF", "2012", "PROTON SAGA FLX EXECUTIVE 1.3 AT", "r", 7888, 0, []],
+["AF", "2010", "PERODUA ALZA SX 1.5 AT", "r", 11888, 0, ["ANDROID PLAYER"]],
+["AF", "2008", "NISSAN GRAND LIVINA 1.8 AT", "b", 8888, 0, ["FULL LEATHER SEAT"]],
+["AF", "2002", "NISSAN SENTRA 1.6 AT", "r", 3888, 0, ["PUSPAKOM READY (EXP 19/02/27)"]],
+["AF", "2015", "NISSAN SYLPHY XL COMFORT 2.0 AT", "r", 13888, 0, ["COMFORT", "FULL LEATHER SEAT", "KEY LESS", "2 KEY", "SPORT RIM", "NEW PAINT"]],
+["AF", "2006", "HONDA CITY VTEC 1.5 AT", "r", 7888, 0, []],
+["AF", "2010", "HYUNDAI SONATA GLS 2.0 AT", "b", 12888, 0, []],
+["AF", "2010", "PROTON EXORA CPS M-LINE 1.6 AT", "r", 7888, 0, []],
+["AF", "2013", "TOYOTA AVANZA 1.5G AT", "r", 21888, 0, []],
+["AF", "2013", "PROTON PREVE EXECUTIVE 1.6 AT", "r", 8888, 0, []],
+["AF", "2014", "PROTON SAGA FLX 1.3 AT", "r", 8888, 0, []],
+["AF", "2014", "PROTON SAGA FLX 1.3 MT", "r", 5888, 0, []],
+["AF", "2010", "NISSAN GRAND LIVINA 1.8 AT", "r", 11888, 0, []],
+["AF", "2013", "HONDA CITY 1.5E AT", "r", 17888, 0, ["PADDLE SHIFT", "2 KEYS"]],
+["AF", "2001", "PROTON WIRA GL 1.5 MT", "r", 4888, 0, ["LEATHER SEAT"]],
+["AF", "2006", "HONDA STREAM IV 2.0 AT", "r", 13888, 0, []],
+["AF", "2012", "NISSAN SYLPHY XL COMFORT 2.0 AT", "b", 10888, 0, []],
+["AF", "2011", "NISSAN SYLPHY COMFORT 2.0 AT", "r", 9888, 0, []],
+["AF", "2014", "PERODUA ALZA AV 1.5 MT", "r", 15888, 0, []],
+["AF", "2012", "PROTON INSPIRA 2.0 AT", "r", 20888, 0, []],
+["AF", "2007", "NISSAN LATIO SPORT 1.6 AT", "r", 7888, 0, ["SEMI LEATHER SEAT", "ANDROID PLAYER"]],
+["AF", "2008", "TOYOTA AVANZA 1.5G AT", "b", 12888, 0, []],
+["AF", "2008", "TOYOTA AVANZA 1.3E MT", "r", 9888, 0, []],
+["AF", "2002", "TOYOTA ESTIMA ACR30 2.4 AT", "r", 15888, 0, []],
+["AF", "2016", "PERODUA ALZA SX 1.5 MT", "r", 15888, 0, []],
+["AF", "2015", "PROTON SUPRIMA S PREMIUM 1.6 AT", "b", 12888, 0, []],
+["AF", "2003/2007", "TOYOTA ALPHARD X 2.4 AT", "r", 25888, 0, []],
+["AF", "2014", "NISSAN ALMERA VL 1.5 AT", "r", 12888, 0, []],
+["AF", "2010", "TOYOTA COROLLA ALTIS 1.8 G AT", "r", 15888, 0, []],
+["AF", "2014", "HYUNDAI SONATA GLS 2.0 AT", "r", 0, 0, []],
+["AF", "2008", "TOYOTA VIOS 1.5G AT", "r", 0, 0, []],
+["AF", "2010", "NISSAN LATIO SPORT 1.6 AT", "r", 0, 0, []],
+["PS", "2013", "INOKOM ELANTRA GLS 1.6 AT", "r", 14888, 0, []],
+["PS", "2015", "PROTON SAGA FLX STANDARD 1.3 AT", "r", 8888, 0, []],
+["PS", "2005", "PERODUA MYVI EZI 1.3 AT", "r", 10888, 0, []],
+["PS", "2012", "PROTON EXORA BOLD CFE PREMIUM 1.6 AT", "r", 10888, 0, []],
+["PS", "2016", "PROTON IRIZ STANDARD 1.3 AT", "r", 11888, 0, []],
+["PS", "2012", "PROTON SAGA FL EXECUTIVE 1.6 AT", "r", 7888, 0, []],
+["PS", "2012", "HYUNDAI SONATA GLS 2.0 AT", "r", 13888, 0, []],
+["PS", "2019", "PROTON SAGA 1.3 PREMIUM AT", "r", 16888, 0, []],
+["PS", "2011", "NISSAN GRAND LIVINA COMFORT 1.6 AT", "r", 11888, 0, []],
+["PS", "2020", "PROTON PERSONA STANDARD 1.6 AT", "r", 15888, 0, []],
+["PS", "2006", "HONDA ACCORD VTI 2.0 AT", "b", 9888, 0, []],
+["PS", "2011", "PERODUA MYVI 1.5 SE AT", "r", 15888, 0, []],
+["PS", "2013", "NISSAN ALMERA V 1.5 AT", "r", 0, 0, []],
+["PS", "2007", "PERODUA MYVI EZ 1.3 AT", "r", 9888, 0, []],
+["PS", "2011", "PERODUA MYVI EZ 1.3 AT", "r", 9888, 0, []],
+["PS", "2008", "PERODUA MYVI EZ 1.3 AT", "r", 9888, 0, []],
+["PS", "2010", "PROTON PERSONA B-LINE 1.6 AT", "b", 5888, 0, []],
+["PS", "2011", "NISSAN SENTRA SPORT COMFORT 1.6 AT", "r", 7888, 0, []],
+["PS", "2004", "TOYOTA VIOS G 1.5 AT", "r", 11888, 0, []],
+["PS", "2014", "PROTON PREVE EXECUTIVE 1.6 AT", "r", 10888, 0, []],
+["PS", "2008", "PROTON SATRIA NEO H-LINE 1.6 AT", "r", 8888, 0, []],
+["PS", "2011", "HONDA INSIGHT HYBRID 1.3 AT", "r", 10888, 0, []],
+["PS", "2009", "TOYOTA VIOS 1.5J AT", "r", 16888, 0, []],
+["PS", "2007", "PROTON WAJA 1.6 MT", "r", 4888, 0, []],
+["PS", "2011", "PROTON SAGA FL EXECUTIVE 1.3 AT", "r", 6888, 0, []],
+["PS", "2004", "HONDA CITY IDSI 1.5 AT", "r", 6888, 0, []],
+["PS", "2016", "MITSUBISHI ATTRAGE GS 1.2 AT", "r", 13888, 0, []],
+["PS", "2011", "NAZA FORTE SX 1.6 AT", "r", 0, 0, []],
+["PS", "2005", "INOKOM MATRIX GL 1.6 AT", "r", 0, 0, []],
+["PS", "2003", "HONDA CITY IDSI 1.5 AT", "r", 0, 0, []],
+["PS", "2013", "PROTON EXORA BOLD CPS 1.6 AT", "r", 0, 0, []],
+["PS", "2014", "PROTON PERSONA ELEGANCE 1.6 AT", "r", 0, 0, []],
+["MK", "2006", "HONDA CITY VTEC 1.5 AT", "r", 6888, 0, []],
+["MK", "2013", "PROTON PERSONA 1.6 L MT", "r", 5888, 0, []]
 ];
 const CO={AF:"AL FALAH AUTO",PS:"PAKSHEIKH",MK:"MR KAR AUTO"};
 // gambar dalam pic/PLATE/1..n.jpg: no plate -> bilangan gambar
 const PICS={AGX3600:9,AFH8022:9};
-// Dari INFO doc dalam folder Drive setiap kereta (harga BODY CASH + ciri)
-const INFO={AGX3600:{p:11888,d:["NEW PAINT","FULL LEATHER SEAT"]},AFH8022:{p:7888,d:["ORIGINAL CONDITION"]}};
 const MPV=/EXORA|ALZA|GRANDIS|ESTIMA|ALPHARD|VELLFIRE|SERENA|AVANZA|WISH|STREAM|LIVINA|UNSER/;
 const SUV=/CRV|HRV|RUSH|TUCSON|XTRAIL|ASX|KEMBARA/;
 const HATCH=/MYVI|AXIA|VIVA|IRIZ|I10|JAZZ|KENARI|KANCIL|KELISA|GETZ|SWIFT|PRIUS C|INSIGHT|SATRIA|MATRIX/;
 const COL=["#b8bec4","#2e3a46","#8a1c1c","#f2f2ee","#3f5d7a","#5b5f62","#7a6a55","#1e4d3a"];
 const TYPE={mpv:"MPV",suv:"SUV",hatch:"Hatchback",sedan:"Sedan"};
 const cap=s=>s.toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase()).replace(/\b(Crv|Hrv|Gls|Cfe|Cps|Sx|Se|Ez|Ezi|Av|Fb|Gl|Gs|Xl|Vl|Vti-L|Vti|I-Vtec|Vtec|Idsi|Bmw|Yd|K5|I10|E90|Acr30|Iv|Fl|Flx)\b/g,m=>m.toUpperCase());
-const cars=RAW.map(([co,y,m,s,p,pl],i)=>{
+const cars=RAW.map(([co,y,m,s,p,pl,d],i)=>{
   const w=m.trim().split(/\s+/);const brand=w[0];
   const tr=/\bMT\b/.test(m)?"Manual":"Auto";
   const cc=(m.match(/\b(\d\.\d)/)||[])[1]||"";
   const name=cap(w.slice(1).join(" ").replace(/\s?\b(AT|MT)\b/,"").replace(/\b\d\.\d\s?/,"").trim());
   const type=MPV.test(m)?"mpv":SUV.test(m)?"suv":HATCH.test(m)?"hatch":"sedan";
-  const pics=pl&&PICS[pl]?[pl,PICS[pl]]:undefined,inf=pl&&INFO[pl];
-  return {id:i,pics,d:inf?inf.d:[],co,y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p:inf&&inf.p||p,col:COL[(i*5+brand.length)%COL.length]};
+  const pics=pl&&PICS[pl]?[pl,PICS[pl]]:undefined;
+  return {id:i,pics,d:d||[],co,y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p,col:COL[(i*5+brand.length)%COL.length]};
 });
 const SHAPE={
  sedan:"M18 70 L30 52 Q36 46 48 44 L70 30 Q76 27 86 27 L132 27 Q142 27 150 33 L170 46 L196 50 Q206 52 208 62 L208 72 Q208 78 202 78 L22 78 Q16 78 18 70Z",
@@ -316,8 +314,8 @@ const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}"
   <div class="pic">${c.pics?gal(c):svg(c)}<span class="pill ${c.s==="r"?"ready":"book"}">${c.s==="r"?"Ready":"Booking"}</span>${c.pics?"":'<span class="ph">Gambar akan datang</span>'}</div>
   <div class="info"><span class="co">${CO[c.co]}</span>
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
-  <div class="spec">${esc(c.y)}<i>•</i>${esc(c.tr)}${c.cc?`<i>•</i>${esc(c.cc)}L`:""}<i>•</i>${TYPE[c.type]}</div>
-  ${c.d.length?`<div class="feat">${c.d.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+  <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""} <i>•</i> ${TYPE[c.type]}</div>
+  <div class="feat">${c.d.length?c.d.slice(0,2).map(x=>`<span>${esc(cap(x))}</span>`).join("")+(c.d.length>2?`<span class="more">+${c.d.length-2}</span>`:""):'<span class="none">Tekan untuk butiran</span>'}</div>
   ${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  </article>`;
 const STN={r:"Ready",b:"Booking"};

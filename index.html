@@ -90,6 +90,27 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
  .info{padding:10px 11px 12px}.car h2{font-size:15px}.car h2 small{font-size:12px}
  .pr{font-size:18px}.pr small{display:block;margin:4px 0 0}.spec{font-size:12px}
  .btn .t{display:none}.ph{display:none}}
+.car{cursor:pointer;transition:transform .15s,box-shadow .15s}.car:hover{transform:translateY(-2px);box-shadow:0 6px 22px #0000001f}
+.car:focus-visible{outline:3px solid var(--redd);outline-offset:2px}
+.feat{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.feat span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--pic);color:var(--ink)}
+.more{font-size:12px;font-weight:600;color:var(--redd);margin-top:8px}
+dialog.dt{padding:0;border:0;border-radius:18px;width:min(940px,100vw - 24px);max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);overflow:auto}
+dialog.dt::backdrop{background:#000c}
+.dt .big{position:relative;background:#000;aspect-ratio:4/3;max-height:62dvh;width:100%}
+.dt .big .gal img{object-fit:contain}
+.dt .big .nav{opacity:1;width:44px;height:44px;font-size:24px}
+.dt .big .cnt{font-size:13px;bottom:12px;right:12px}
+.dt .x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:22px;cursor:pointer}
+.thumbs{scrollbar-width:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#111}
+.thumbs img{width:72px;height:54px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;flex:none;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:#fff}
+.dt .body{padding:16px 20px 22px}
+.dt h2{font:800 24px/1.2 Archivo,sans-serif;margin:4px 0 6px}
+.dt .pr{font-size:28px;padding-top:6px}
+.dt ul{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.dt li{background:var(--pic);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.dt li::before{content:"♦ ";color:var(--redd)}
+@media(max-width:600px){dialog.dt{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.dt .big{aspect-ratio:auto;height:48dvh;max-height:none}.dt h2{font-size:20px}.thumbs img{width:60px;height:45px}}
 @media(prefers-reduced-motion:no-preference){.car{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
@@ -132,7 +153,8 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding
   <p class="empty" id="empty" hidden>Tiada kereta sepadan. Cuba kosongkan tapisan.</p>
 </div></main>
 
-<footer><div class="wrap">Harga body cash. Harga dan ketersediaan boleh berubah. Gambar ialah lakaran sementara sehingga gambar sebenar dimasukkan.</div></footer>
+<dialog class="dt" id="dt" aria-label="Butiran kereta"></dialog>
+<footer><div class="wrap">Harga body cash. Harga dan ketersediaan boleh berubah. Tekan kereta untuk lihat gambar penuh dan butiran.</div></footer>
 
 <script>
 {
@@ -178,6 +200,8 @@ const coOf=i=>i<56?"AF":i<86?"PS":i<97?"AF":"PS";
 const CO={AF:"AL FALAH AUTO",PS:"PAKSHEIKH",MK:"MR KAR AUTO"};
 // gambar dari folder Drive: index RAW -> [no plate, bilangan gambar]
 const PICS={0:["AGX3600",9],12:["AFH8022",9]};
+// Dari INFO doc dalam folder Drive setiap kereta (harga BODY CASH + ciri)
+const INFO={AGX3600:{p:11888,d:["NEW PAINT","FULL LEATHER SEAT"]},AFH8022:{p:7888,d:["ORIGINAL CONDITION"]}};
 const MPV=/EXORA|ALZA|GRANDIS|ESTIMA|ALPHARD|VELLFIRE|SERENA|AVANZA|WISH|STREAM|LIVINA|UNSER/;
 const SUV=/CRV|HRV|RUSH|TUCSON|XTRAIL|ASX|KEMBARA/;
 const HATCH=/MYVI|AXIA|VIVA|IRIZ|I10|JAZZ|KENARI|KANCIL|KELISA|GETZ|SWIFT|PRIUS C|INSIGHT|SATRIA|MATRIX/;
@@ -190,7 +214,8 @@ const cars=RAW.map(([y,m,s,p],i)=>{
   const cc=(m.match(/\b(\d\.\d)/)||[])[1]||"";
   const name=cap(w.slice(1).join(" ").replace(/\s?\b(AT|MT)\b/,"").replace(/\b\d\.\d\s?/,"").trim());
   const type=MPV.test(m)?"mpv":SUV.test(m)?"suv":HATCH.test(m)?"hatch":"sedan";
-  return {pics:PICS[i],co:coOf(i),y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p,col:COL[(i*5+brand.length)%COL.length]};
+  const inf=PICS[i]&&INFO[PICS[i][0]];
+  return {id:i,pics:PICS[i],d:inf?inf.d:[],co:coOf(i),y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p:inf&&inf.p||p,col:COL[(i*5+brand.length)%COL.length]};
 });
 const SHAPE={
  sedan:"M18 70 L30 52 Q36 46 48 44 L70 30 Q76 27 86 27 L132 27 Q142 27 150 33 L170 46 L196 50 Q206 52 208 62 L208 72 Q208 78 202 78 L22 78 Q16 78 18 70Z",
@@ -210,13 +235,25 @@ const svg=c=>{const x=c.type==="sedan"?[56,168]:c.type==="hatch"?[52,160]:[54,17
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rm=n=>"RM "+n.toLocaleString("en-MY");
 const gal=c=>{const [p,k]=c.pics;return `<div class="gal">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="${esc(c.bname+" "+c.name)} gambar ${j+1}" loading="lazy" decoding="async">`).join("")}</div><span class="cnt">1/${k}</span><button class="nav l" aria-label="Gambar sebelum">‹</button><button class="nav r" aria-label="Gambar seterusnya">›</button>`};
-const card=c=>`<article class="car">
+const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}" aria-label="${esc(c.bname+" "+c.name)}, lihat butiran">
   <div class="pic">${c.pics?gal(c):svg(c)}<span class="pill ${c.s==="r"?"ready":"book"}">${c.s==="r"?"Ready":"Booking"}</span>${c.pics?"":'<span class="ph">Gambar akan datang</span>'}</div>
   <div class="info"><span class="co">${CO[c.co]}</span>
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
   <div class="spec">${esc(c.y)}<i>•</i>${esc(c.tr)}${c.cc?`<i>•</i>${esc(c.cc)}L`:""}<i>•</i>${TYPE[c.type]}</div>
+  ${c.d.length?`<div class="feat">${c.d.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
   ${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  </article>`;
+const STN={r:"Ready",b:"Booking"};
+const big=c=>{if(!c.pics)return `<div class="big">${svg(c)}</div>`;const [p,k]=c.pics;return `<div class="big">${gal(c).replace(/ loading="lazy"/g,"")}</div><div class="thumbs">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="" data-j="${j}"${j?"":' class="on"'}>`).join("")}</div>`};
+const openDt=c=>{const d=$("dt");
+ d.innerHTML=`<button class="x" aria-label="Tutup">✕</button>${big(c)}<div class="body"><span class="co">${CO[c.co]}</span> <span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span>
+ <h2>${esc(c.bname)} ${esc(c.name)}</h2>
+ <div class="spec">Tahun ${esc(c.y)}<i>•</i>${esc(c.tr)}${c.cc?`<i>•</i>${esc(c.cc)}L`:""}<i>•</i>${TYPE[c.type]}</div>
+ ${c.p?`<div class="pr">${rm(c.p)}<small>body cash</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}
+ ${c.d.length?`<ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
+ d.showModal();d.scrollTop=0;};
+const sync=g=>{const i=Math.round(g.scrollLeft/g.clientWidth),ct=g.parentNode.querySelector(".cnt");if(ct)ct.textContent=(i+1)+"/"+g.children.length;
+ if(g.closest("dialog"))$("dt").querySelectorAll(".thumbs img").forEach((t,j)=>t.classList.toggle("on",j===i))};
 const $=id=>document.getElementById(id);
 const n=s=>cars.filter(c=>c.s===s).length;
 $("stats").innerHTML=`<div><b>${n("r")}</b><span>ready</span></div><div><b>${n("b")}</b><span>booking</span></div><div><b>${cars.filter(c=>c.p&&c.p<10000).length}</b><span>bawah RM10k</span></div>`;
@@ -244,8 +281,13 @@ $("reset").addEventListener("click",()=>{for(const k in F)F[k]="";$("brand").val
 $("active").addEventListener("click",e=>{const t=e.target.closest(".tag");if(!t)return;if(t.dataset.k==="brand")$("brand").value="";else F[t.dataset.k]="";render()});
 document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;F[g.dataset.k]=t.dataset.v;render()}));
 $("q").addEventListener("input",render);$("brand").addEventListener("change",render);$("sort").addEventListener("change",render);
-$("grid").addEventListener("click",e=>{const b=e.target.closest(".nav");if(!b)return;const g=b.parentNode.querySelector(".gal");g.scrollBy({left:(b.classList.contains("r")?1:-1)*g.clientWidth,behavior:"smooth"})});
-$("grid").addEventListener("scroll",e=>{const g=e.target;if(!g.classList||!g.classList.contains("gal"))return;const n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth)+1;g.parentNode.querySelector(".cnt").textContent=i+"/"+n},true);
+const slide=(b)=>{const g=b.parentNode.querySelector(".gal");g.scrollBy({left:(b.classList.contains("r")?1:-1)*g.clientWidth,behavior:"smooth"})};
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".nav");if(b){slide(b);return}const a=e.target.closest(".car");if(a)openDt(cars[+a.dataset.id])});
+$("grid").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest(".car");if(a&&e.target===a){e.preventDefault();openDt(cars[+a.dataset.id])}});
+const dt=$("dt");
+dt.addEventListener("click",e=>{if(e.target===dt||e.target.closest(".x")){dt.close();return}const b=e.target.closest(".nav");if(b){slide(b);return}const t=e.target.closest(".thumbs img");if(t){const g=dt.querySelector(".gal");g.scrollTo({left:+t.dataset.j*g.clientWidth,behavior:"smooth"})}});
+dt.addEventListener("keydown",e=>{const g=dt.querySelector(".gal");if(!g)return;if(e.key==="ArrowRight")g.scrollBy({left:g.clientWidth,behavior:"smooth"});if(e.key==="ArrowLeft")g.scrollBy({left:-g.clientWidth,behavior:"smooth"})});
+document.addEventListener("scroll",e=>{const g=e.target;if(g.classList&&g.classList.contains("gal"))sync(g)},true);
 render();
 }
 </script>

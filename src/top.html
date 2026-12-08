@@ -17,6 +17,11 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icon/fav-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon/app-192.png">
+<link rel="apple-touch-icon" href="icon/apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -75,6 +80,8 @@ main{padding:16px 0 40px}
 .meta span{font-size:13px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .car{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px #0000000d,0 4px 14px #00000008;border:1px solid var(--line)}
+@media (hover:hover){.car{transition:transform .25s ease,box-shadow .25s ease}.car:hover{transform:translateY(-6px);box-shadow:0 16px 34px #0000004d}.gal img{transition:transform .45s ease}.car:hover .gal img{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.car,.gal img{transition:none}.car:hover{transform:none}.car:hover .gal img{transform:none}}
 .pic{position:relative;aspect-ratio:4/3;background:var(--pic)}
 .pic svg{position:absolute;left:8%;right:8%;top:22%;width:84%;height:62%}
 .pill{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}

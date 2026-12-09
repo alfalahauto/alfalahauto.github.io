@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "cars": [
   {
    "plate": "PFL7688",
@@ -31,7 +31,12 @@
    "model": "KIA CERATO YD 1.6 AT",
    "status": "r",
    "price": 13888,
-   "features": [],
+   "features": [
+    "STEERING 3 MODE",
+    "POWER SEAT",
+    "MEMORY SEAT",
+    "PADDLE SHIFT"
+   ],
    "date_in": "2025-11-10"
   },
   {
@@ -95,8 +100,15 @@
    "year": "2013",
    "model": "KIA OPTIMA K5 2.0 AT",
    "status": "r",
-   "price": 17888,
-   "features": [],
+   "price": 16888,
+   "features": [
+    "FULL LEATHER SEAT",
+    "PUSH START BUTTON KEYLESS",
+    "PADDLE SHIFT",
+    "POWER SEAT",
+    "SUNROOF MOONROOF",
+    "MEMORY SEAT"
+   ],
    "date_in": "2026-05-19"
   },
   {
@@ -134,7 +146,12 @@
    "model": "HONDA CIVIC FB HYBRID 1.5 AT",
    "status": "r",
    "price": 16888,
-   "features": [],
+   "features": [
+    "PUSH START BUTTON KEYLESS",
+    "FULL LEATHER SEAT",
+    "NEW PAINT",
+    "FULL BODYKIT"
+   ],
    "date_in": "2026-06-15"
   },
   {
@@ -144,7 +161,11 @@
    "model": "BMW 320I E90 2.0 AT",
    "status": "r",
    "price": 10888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "PUSH START BUTTON",
+    "POWER SEAT"
+   ],
    "date_in": "2026-06-16"
   },
   {
@@ -167,7 +188,10 @@
    "model": "PERODUA AXIA G 1.0 AT",
    "status": "r",
    "price": 13888,
-   "features": [],
+   "features": [
+    "ORIGINAL CONDITION",
+    "PUSPAKOM READY (EXP 20/01/27)"
+   ],
    "date_in": "2026-07-17"
   },
   {
@@ -201,7 +225,13 @@
    "model": "PEUGEOT 508 PREMIUM 1.6 AT",
    "status": "r",
    "price": 10888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "HEAD-UP DISPLAY",
+    "POWER SEAT",
+    "PUSH START BUTTON KEYLESS",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-08-13"
   },
   {
@@ -211,7 +241,11 @@
    "model": "PROTON IRIZ 1.3 AT",
    "status": "r",
    "price": 11888,
-   "features": [],
+   "features": [
+    "EXECUTIVE",
+    "ORIGINAL CONDITION",
+    "NEW PAINT"
+   ],
    "date_in": "2026-08-14"
   },
   {
@@ -270,7 +304,10 @@
    "model": "PERODUA MYVI G 1.3 AT",
    "status": "r",
    "price": 17888,
-   "features": [],
+   "features": [
+    "NEW PAINT",
+    "ORIGINAL CONDITION"
+   ],
    "date_in": "2026-08-29"
   },
   {
@@ -294,7 +331,9 @@
    "model": "PERODUA VIVA EZ 1.0 AT",
    "status": "r",
    "price": 7888,
-   "features": [],
+   "features": [
+    "BODY PART BELAKANG AVY"
+   ],
    "date_in": "2026-09-13"
   },
   {
@@ -304,7 +343,11 @@
    "model": "PERODUA KEMBARA EZ 1.3 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "4WD",
+    "LEATHER SEAT",
+    "NEW PAINT"
+   ],
    "date_in": "2026-09-25"
   },
   {
@@ -324,7 +367,12 @@
    "model": "TOYOTA VIOS J 1.5 MT",
    "status": "r",
    "price": 15888,
-   "features": [],
+   "features": [
+    "INTERIOR BLACK",
+    "BUMPER & FANDER CUSTOM",
+    "NEW PAINT",
+    "SPORT RIM"
+   ],
    "date_in": "2026-09-27"
   },
   {
@@ -334,7 +382,13 @@
    "model": "NAZA FORTE SX 1.6 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "6 SPEED",
+    "FULL LEATHER SEAT",
+    "PADDLE SHIFT",
+    "PUSH START BUTTON KEYLESS",
+    "NEW PAINT"
+   ],
    "date_in": "2026-09-30"
   },
   {
@@ -354,7 +408,11 @@
    "model": "PERODUA MYVI SE 2 1.3 AT",
    "status": "r",
    "price": 12888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "ORIGINAL SE2",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-10-03"
   },
   {
@@ -386,7 +444,9 @@
    "model": "PROTON SAGA FLX EXECUTIVE 1.3 AT",
    "status": "r",
    "price": 7888,
-   "features": [],
+   "features": [
+    "EXECUTIVE"
+   ],
    "date_in": "2026-10-10"
   },
   {
@@ -449,7 +509,10 @@
    "model": "HONDA CITY VTEC 1.5 AT",
    "status": "r",
    "price": 7888,
-   "features": [],
+   "features": [
+    "INTERIOR BLACK",
+    "ORIGINAL CONDITION"
+   ],
    "date_in": "2026-10-14"
   },
   {
@@ -479,7 +542,12 @@
    "model": "TOYOTA AVANZA 1.5G AT",
    "status": "r",
    "price": 21888,
-   "features": [],
+   "features": [
+    "1 OWNER (GERAN LAMA)",
+    "ANDROID PLAYER",
+    "NEW PAINT",
+    "2 KEY"
+   ],
    "date_in": "2026-10-17"
   },
   {
@@ -489,7 +557,9 @@
    "model": "PROTON PREVE EXECUTIVE 1.6 AT",
    "status": "r",
    "price": 8888,
-   "features": [],
+   "features": [
+    "EXECUTIVE"
+   ],
    "date_in": "2026-10-17"
   },
   {
@@ -499,7 +569,11 @@
    "model": "PROTON SAGA FLX 1.3 AT",
    "status": "r",
    "price": 8888,
-   "features": [],
+   "features": [
+    "ANDROID PLAYER",
+    "SPORT RIM",
+    "NEW PAINT"
+   ],
    "date_in": "2026-10-18"
   },
   {
@@ -554,7 +628,10 @@
    "model": "HONDA STREAM IV 2.0 AT",
    "status": "r",
    "price": 13888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "DVD PLAYER"
+   ],
    "date_in": "2026-01-30"
   },
   {
@@ -574,7 +651,10 @@
    "model": "NISSAN SYLPHY COMFORT 2.0 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "COMFORT",
+    "FULL LEATHER SEAT"
+   ],
    "date_in": "2026-11-03"
   },
   {
@@ -583,8 +663,10 @@
    "year": "2014",
    "model": "PERODUA ALZA AV 1.5 MT",
    "status": "r",
-   "price": 15888,
-   "features": [],
+   "price": 13888,
+   "features": [
+    "LEATHER SEAT"
+   ],
    "date_in": "2026-11-03"
   },
   {
@@ -594,7 +676,15 @@
    "model": "PROTON INSPIRA 2.0 AT",
    "status": "r",
    "price": 20888,
-   "features": [],
+   "features": [
+    "BODYKIT EVO 10",
+    "HOOD CF EVO 10",
+    "ADJUSTABLE HWL HI/LO SOFT HARD",
+    "SUNROOF EVO 7",
+    "SPORTREM TC105 18 INC",
+    "TAIL LIGHT VLAND",
+    "ANDROID PLAYER 10 INC"
+   ],
    "date_in": "2026-11-06"
   },
   {
@@ -637,7 +727,15 @@
    "model": "TOYOTA ESTIMA ACR30 2.4 AT",
    "status": "r",
    "price": 16888,
-   "features": [],
+   "features": [
+    "PUSH START BUTTON KEYLESS",
+    "2 KEY",
+    "ANDROID PLAYER",
+    "SUNROOF MOONROOF",
+    "7 SEATER",
+    "SPORT RIM VORSTEINER 17",
+    "NEW PAINT"
+   ],
    "date_in": "2026-11-21"
   },
   {
@@ -647,7 +745,10 @@
    "model": "PERODUA ALZA SX 1.5 MT",
    "status": "r",
    "price": 15888,
-   "features": [],
+   "features": [
+    "LEATHER SEAT",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-11-21"
   },
   {
@@ -667,7 +768,13 @@
    "model": "TOYOTA ALPHARD X 2.4 AT",
    "status": "r",
    "price": 25888,
-   "features": [],
+   "features": [
+    "2 POWER DOOR",
+    "ANDROID PLAYER",
+    "4 CAMERA 360",
+    "8 SEATER",
+    "SPORT RIM ADVAN RACING 18"
+   ],
    "date_in": "2026-11-23"
   },
   {
@@ -677,7 +784,15 @@
    "model": "NISSAN ALMERA VL 1.5 AT",
    "status": "r",
    "price": 12888,
-   "features": [],
+   "features": [
+    "PUSH START BUTTON KEYLESS",
+    "FULL LEATHER SEAT",
+    "ANDROID PLAYER",
+    "SUBWOOFER & POWER AMP",
+    "AMBIENT LIGHT",
+    "SPORT RIM 16",
+    "2 KEY"
+   ],
    "date_in": "2026-11-24"
   },
   {
@@ -687,7 +802,11 @@
    "model": "TOYOTA COROLLA ALTIS 1.8 G AT",
    "status": "r",
    "price": 15888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "ANDROID PLAYER",
+    "POWER SEAT"
+   ],
    "date_in": "2026-11-24"
   },
   {
@@ -726,7 +845,7 @@
    "year": "2013",
    "model": "INOKOM ELANTRA GLS 1.6 AT",
    "status": "r",
-   "price": 14888,
+   "price": 14555,
    "features": [],
    "date_in": "2026-06-08"
   },
@@ -737,7 +856,9 @@
    "model": "PROTON SAGA FLX STANDARD 1.3 AT",
    "status": "r",
    "price": 8888,
-   "features": [],
+   "features": [
+    "ORIGINAL CONDITION"
+   ],
    "date_in": "2026-08-11"
   },
   {
@@ -747,7 +868,11 @@
    "model": "PERODUA MYVI EZI 1.3 AT",
    "status": "r",
    "price": 10888,
-   "features": [],
+   "features": [
+    "BODY KIT SE 2",
+    "ANDROID PLAYER",
+    "NEW PAINT"
+   ],
    "date_in": "2026-08-14"
   },
   {
@@ -757,7 +882,13 @@
    "model": "PROTON EXORA BOLD CFE PREMIUM 1.6 AT",
    "status": "r",
    "price": 10888,
-   "features": [],
+   "features": [
+    "CFE PREMIUM",
+    "FULL LEATHER SEAT",
+    "ANDROID PLAYER",
+    "NEW PAINT",
+    "NEW HEADLAMP"
+   ],
    "date_in": "2026-08-16"
   },
   {
@@ -777,7 +908,10 @@
    "model": "PROTON SAGA FL EXECUTIVE 1.6 AT",
    "status": "r",
    "price": 7888,
-   "features": [],
+   "features": [
+    "ORIGINAL LEATHER SEAT",
+    "SPORT RIM"
+   ],
    "date_in": "2026-08-22"
   },
   {
@@ -797,7 +931,10 @@
    "model": "PROTON SAGA 1.3 PREMIUM AT",
    "status": "r",
    "price": 16888,
-   "features": [],
+   "features": [
+    "ORIGINAL SEAT",
+    "ORIGINAL RIM"
+   ],
    "date_in": "2026-08-26"
   },
   {
@@ -807,7 +944,10 @@
    "model": "NISSAN GRAND LIVINA COMFORT 1.6 AT",
    "status": "r",
    "price": 11888,
-   "features": [],
+   "features": [
+    "SPORT RIM",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-09-08"
   },
   {
@@ -817,7 +957,9 @@
    "model": "PROTON PERSONA STANDARD 1.6 AT",
    "status": "r",
    "price": 15888,
-   "features": [],
+   "features": [
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-08-04"
   },
   {
@@ -846,8 +988,13 @@
    "year": "2013",
    "model": "NISSAN ALMERA V 1.5 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 11888,
+   "features": [
+    "DALAMAN KEMAS",
+    "ANDROID PLAYER",
+    "NEW PAINT",
+    "BODYKIT IMPUL"
+   ],
    "date_in": "2026-09-28"
   },
   {
@@ -857,7 +1004,10 @@
    "model": "PERODUA MYVI EZ 1.3 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "FULL BODYKIT"
+   ],
    "date_in": "2026-09-28"
   },
   {
@@ -867,7 +1017,10 @@
    "model": "PERODUA MYVI EZ 1.3 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "ANDROID PLAYER",
+    "ORIGINAL PAINT"
+   ],
    "date_in": "2026-09-28"
   },
   {
@@ -877,7 +1030,11 @@
    "model": "PERODUA MYVI EZ 1.3 AT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "LEATHER SEAT",
+    "ANDROID PLAYER",
+    "SPORT RIM ENKEI"
+   ],
    "date_in": "2026-09-28"
   },
   {
@@ -897,7 +1054,9 @@
    "model": "NISSAN SENTRA SPORT COMFORT 1.6 AT",
    "status": "r",
    "price": 7888,
-   "features": [],
+   "features": [
+    "COMFORT"
+   ],
    "date_in": "2026-10-01"
   },
   {
@@ -927,7 +1086,10 @@
    "model": "PROTON SATRIA NEO H-LINE 1.6 AT",
    "status": "r",
    "price": 8888,
-   "features": [],
+   "features": [
+    "SIAP CAT BARU",
+    "SPORT RIMS"
+   ],
    "date_in": "2026-10-05"
   },
   {
@@ -936,8 +1098,13 @@
    "year": "2011",
    "model": "HONDA INSIGHT HYBRID 1.3 AT",
    "status": "r",
-   "price": 10888,
-   "features": [],
+   "price": 11888,
+   "features": [
+    "NEW PAINT",
+    "FULL MUGEN BODYKIT",
+    "MUGEN SPOILER",
+    "NEW RIMS PAINT"
+   ],
    "date_in": "2026-10-05"
   },
   {
@@ -967,7 +1134,10 @@
    "model": "PROTON SAGA FL EXECUTIVE 1.3 AT",
    "status": "r",
    "price": 6888,
-   "features": [],
+   "features": [
+    "CAT BARU SATU BODY",
+    "INTERIOR KEMAS"
+   ],
    "date_in": "2026-11-04"
   },
   {
@@ -977,7 +1147,11 @@
    "model": "HONDA CITY IDSI 1.5 AT",
    "status": "r",
    "price": 6888,
-   "features": [],
+   "features": [
+    "ORIGINAL CONDITION",
+    "SPORT RIM",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-11-10"
   },
   {
@@ -996,8 +1170,13 @@
    "year": "2011",
    "model": "NAZA FORTE SX 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 9888,
+   "features": [
+    "6 SPEED",
+    "PADDLE SHIFT",
+    "PUSH START BUTTON KEYLESS",
+    "NEW PAINT"
+   ],
    "date_in": "2026-11-12"
   },
   {
@@ -1006,8 +1185,14 @@
    "year": "2005",
    "model": "INOKOM MATRIX GL 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 3999,
+   "features": [
+    "ANDROID PLAYER",
+    "INTERIOR KEMAS DAN BERSIH",
+    "SIAP SPORTRIM",
+    "NO PLATE BARU",
+    "ENGINE DAN GEARBOX SMOOTH"
+   ],
    "date_in": "2026-11-18"
   },
   {
@@ -1016,8 +1201,12 @@
    "year": "2003",
    "model": "HONDA CITY IDSI 1.5 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 6888,
+   "features": [
+    "CAT MASIH CANTIK",
+    "ORIGINAL CONDITION",
+    "INTERIOR BERSIH"
+   ],
    "date_in": "2026-11-18"
   },
   {

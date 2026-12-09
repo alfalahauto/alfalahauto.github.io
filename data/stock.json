@@ -16,7 +16,7 @@
    "co": "AF",
    "year": "2008",
    "model": "MITSUBISHI GRANDIS 2.4 AT",
-   "status": "r",
+   "status": "b",
    "price": 11888,
    "features": [
     "NEW PAINT",
@@ -701,16 +701,6 @@
    "date_in": "2026-11-06"
   },
   {
-   "plate": "AGK1523",
-   "co": "AF",
-   "year": "2008",
-   "model": "TOYOTA AVANZA 1.5G AT",
-   "status": "b",
-   "price": 12888,
-   "features": [],
-   "date_in": "2026-11-14"
-  },
-  {
    "plate": "WRL9664",
    "co": "AF",
    "year": "2008",
@@ -898,7 +888,10 @@
    "model": "PROTON IRIZ STANDARD 1.3 AT",
    "status": "r",
    "price": 11888,
-   "features": [],
+   "features": [
+    "CONDITION TIPTOP",
+    "INTERIOR KEMAS"
+   ],
    "date_in": "2026-08-19"
   },
   {
@@ -921,7 +914,12 @@
    "model": "HYUNDAI SONATA GLS 2.0 AT",
    "status": "r",
    "price": 13888,
-   "features": [],
+   "features": [
+    "SUNROOF MOONROOF",
+    "PUSH START BUTTON KEYLESS",
+    "FULL LEATHER SEAT",
+    "1 POWER SEAT"
+   ],
    "date_in": "2026-08-26"
   },
   {
@@ -979,7 +977,10 @@
    "model": "PERODUA MYVI 1.5 SE AT",
    "status": "r",
    "price": 15888,
-   "features": [],
+   "features": [
+    "SPORT RIM",
+    "NEW PAINT"
+   ],
    "date_in": "2026-09-15"
   },
   {
@@ -1065,8 +1066,13 @@
    "year": "2004",
    "model": "TOYOTA VIOS G 1.5 AT",
    "status": "r",
-   "price": 11888,
-   "features": [],
+   "price": 10888,
+   "features": [
+    "LEATHER SEAT",
+    "ANDROID PLAYER",
+    "NEW PAINT",
+    "NEW PAINT RIMS"
+   ],
    "date_in": "2026-10-01"
   },
   {
@@ -1076,7 +1082,12 @@
    "model": "PROTON PREVE EXECUTIVE 1.6 AT",
    "status": "r",
    "price": 10888,
-   "features": [],
+   "features": [
+    "INTERIOR KEMAS",
+    "FULL BODYKIT",
+    "NEW PAINT",
+    "NEW PAINT RIMS GLOSSY BLACK"
+   ],
    "date_in": "2026-10-05"
   },
   {
@@ -1114,7 +1125,14 @@
    "model": "TOYOTA VIOS 1.5J AT",
    "status": "r",
    "price": 16888,
-   "features": [],
+   "features": [
+    "NEW PAINT",
+    "BUMPER & FENDER CUSTOM (NEW)",
+    "SPORT RIMS",
+    "FULL BODYKIT",
+    "AUDIO PLAYER",
+    "ADJUSTABLE COMFORT"
+   ],
    "date_in": "2026-10-11"
   },
   {
@@ -1161,7 +1179,11 @@
    "model": "MITSUBISHI ATTRAGE GS 1.2 AT",
    "status": "r",
    "price": 13888,
-   "features": [],
+   "features": [
+    "PUSH START BUTTON KEYLESS",
+    "ORIGINAL PAINT",
+    "ENGINE AND GEARBOX GOOD CONDITION"
+   ],
    "date_in": "2026-11-12"
   },
   {
@@ -1236,17 +1258,10 @@
    "model": "HONDA CITY VTEC 1.5 AT",
    "status": "r",
    "price": 6888,
-   "features": [],
-   "date_in": ""
-  },
-  {
-   "plate": "WYR1086",
-   "co": "MK",
-   "year": "2013",
-   "model": "PROTON PERSONA 1.6 L MT",
-   "status": "b",
-   "price": 5888,
-   "features": [],
+   "features": [
+    "ORIGINAL CONDITION",
+    "PUSPAKOM READY"
+   ],
    "date_in": ""
   }
  ]

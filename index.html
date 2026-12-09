@@ -348,5 +348,6 @@ const fromHash=()=>{const m=location.hash.match(/k=([0-9a-f]{6})/);if(!m)return;
 fromHash();window.addEventListener("hashchange",fromHash);
 }
 </script>
+<script>(()=>{const B="b75547a56b";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==B&&new URLSearchParams(location.search).get("v")!==j.v){location.replace(location.pathname+"?v="+j.v+location.hash)}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});})();</script>
 </body>
 </html>

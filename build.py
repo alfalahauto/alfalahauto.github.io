@@ -40,5 +40,13 @@ data = ("// Dijana oleh build.py dari data/stock.json — jangan edit terus\n"
         "const UPDATED = " + json.dumps(today.strftime('%-d %b %Y')) + ";\n")
 core = open(P('src', 'core.js'), encoding='utf-8').read().replace('/*@@DATA@@*/', data)
 html = open(P('src', 'top.html'), encoding='utf-8').read() + core + open(P('src', 'tail.js'), encoding='utf-8').read()
+# Versi build: app (home screen) semak version.json setiap kali dibuka, reload sendiri bila ada versi baru
+ver = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
+autochk = ('<script>(()=>{const B=%s;const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"})'
+           '.then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==B&&new URLSearchParams(location.search).get("v")!==j.v)'
+           '{location.replace(location.pathname+"?v="+j.v+location.hash)}}).catch(()=>{});'
+           'chk();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});})();</script>\n' % json.dumps(ver))
+html = html.replace('</body>', autochk + '</body>', 1)
+open(P('version.json'), 'w', encoding='utf-8').write(json.dumps({'v': ver}) + '\n')
 open(P('index.html'), 'w', encoding='utf-8').write(html)
 print(f"{len(rows)} kereta, {sum(1 for r in rows if r[8])} ada gambar, {sum(r[9] for r in rows)} baru masuk, {len(staff)} staff")

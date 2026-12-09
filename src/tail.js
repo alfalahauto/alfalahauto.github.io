@@ -1,7 +1,8 @@
+const fmtPlate=p=>String(p).replace(/^([A-Z]+)(\d+)([A-Z]*)$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(" "));
 const gal=c=>{const [p,k]=c.pics;return `<div class="gal">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="${esc(c.bname+" "+c.name)} gambar ${j+1}" loading="lazy" decoding="async">`).join("")}</div><span class="cnt">1/${k}</span><button class="nav l" aria-label="Gambar sebelum">‹</button><button class="nav r" aria-label="Gambar seterusnya">›</button>`};
 const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}" aria-label="${esc(c.bname+" "+c.name)}, lihat butiran">
   <div class="pic">${c.pics?gal(c):svg(c)}<span class="pill ${c.s==="r"?"ready":"book"}">${c.s==="r"?"Ready":"Booking"}</span>${c.nw?'<span class="pill new">Baru masuk</span>':""}${c.pics?"":'<span class="ph">Gambar akan datang</span>'}</div>
-  <div class="info"><span class="co">${CO[c.co]}</span>
+  <div class="info"><div class="corow"><span class="co">${CO[c.co]}</span><span class="plt">${esc(fmtPlate(c.plt))}</span></div>
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
   <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""} <i>•</i> ${TYPE[c.type]}</div>
   <div class="prow">${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}<button class="wa-mini" data-wa="${c.id}" aria-label="WhatsApp tentang kereta ini">${WAI}</button></div></div>
@@ -28,7 +29,7 @@ const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTime
 const noticeHTML=()=>NOTICE.length?`<div class="notice"><b>⚠ MAKLUMAN PENTING ⚠</b>${NOTICE.map(x=>`<p>✔ ${esc(x)}</p>`).join("")}</div>`:"";
 const openDt=c=>{const d=$("dt");
  d.innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="dgrid"><div class="media">${big(c)}</div><div class="body">
- <div class="top"><span class="co">${CO[c.co]}</span><span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span></div>
+ <div class="top"><span class="co">${CO[c.co]}</span><span class="plt">${esc(fmtPlate(c.plt))}</span><span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span></div>
  <h2>${esc(c.bname)} ${esc(c.name)}</h2>
  <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  <div class="acts"><button class="abtn wa" data-wa="${c.id}">${WAI} WhatsApp</button><button class="abtn sh" data-sh="${c.id}">${SHI} Kongsi</button></div>

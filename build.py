@@ -27,7 +27,7 @@ for c in stock['cars']:
             pass
     key = hashlib.sha1(c['plate'].encode()).hexdigest()[:6]  # id link tanpa dedah no plate
     rows.append([c['co'], c['year'], c['model'], c['status'], int(c.get('price') or 0),
-                 c['plate'] if n else 0, c.get('features', []), key, n, new])
+                 c['plate'] if n else 0, c.get('features', []), key, n, new, c['plate']])
 
 staff = [s for s in contact.get('staff', []) if s.get('wa')]
 loc = contact.get('location', {})

@@ -7,14 +7,14 @@ const HATCH=/MYVI|AXIA|VIVA|IRIZ|I10|JAZZ|KENARI|KANCIL|KELISA|GETZ|SWIFT|PRIUS 
 const COL=["#b8bec4","#2e3a46","#8a1c1c","#f2f2ee","#3f5d7a","#5b5f62","#7a6a55","#1e4d3a"];
 const TYPE={mpv:"MPV",suv:"SUV",hatch:"Hatchback",sedan:"Sedan"};
 const cap=s=>s.toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase()).replace(/\b(Crv|Hrv|Gls|Cfe|Cps|Sx|Se|Ez|Ezi|Av|Fb|Gl|Gs|Xl|Vl|Vti-L|Vti|I-Vtec|Vtec|Idsi|Bmw|Yd|K5|I10|E90|Acr30|Iv|Fl|Flx)\b/g,m=>m.toUpperCase());
-const cars=RAW.map(([co,y,m,s,p,pl,d,key,np,nw],i)=>{
+const cars=RAW.map(([co,y,m,s,p,pl,d,key,np,nw,plt],i)=>{
   const w=m.trim().split(/\s+/);const brand=w[0];
   const tr=/\bMT\b/.test(m)?"Manual":"Auto";
   const cc=(m.match(/\b(\d\.\d)/)||[])[1]||"";
   const name=cap(w.slice(1).join(" ").replace(/\s?\b(AT|MT)\b/,"").replace(/\b\d\.\d\s?/,"").trim());
   const type=MPV.test(m)?"mpv":SUV.test(m)?"suv":HATCH.test(m)?"hatch":"sedan";
   const pics=pl&&np?[pl,np]:undefined;
-  return {id:i,key,nw,raw:m,pics,d:d||[],co,y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p,col:COL[(i*5+brand.length)%COL.length]};
+  return {id:i,plt,key,nw,raw:m,pics,d:d||[],co,y,yr:parseInt(y),brand,bname:cap(brand),name,tr,cc,type,s,p,col:COL[(i*5+brand.length)%COL.length]};
 });
 const SHAPE={
  sedan:"M18 70 L30 52 Q36 46 48 44 L70 30 Q76 27 86 27 L132 27 Q142 27 150 33 L170 46 L196 50 Q206 52 208 62 L208 72 Q208 78 202 78 L22 78 Q16 78 18 70Z",

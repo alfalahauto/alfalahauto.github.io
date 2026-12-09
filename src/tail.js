@@ -54,7 +54,7 @@ const LBL={price:{"5":"Bawah RM5k","10":"Bawah RM10k","15":"Bawah RM15k","20":"B
 const okPrice=c=>!F.price||(F.price==="20+"?c.p>=20000:c.p>0&&c.p<+F.price*1000);
 const render=()=>{
  const q=$("q").value.trim().toUpperCase(),b=$("brand").value,so0=$("sort").value,so=!sortTouched&&so0==="plo"&&F.price&&F.price!=="20+"?"phi":so0;
- let l=cars.filter(c=>okPrice(c)&&(!F.type||c.type===F.type)&&(!F.st||c.s===F.st)&&(!b||c.brand===b)&&(!q||(c.brand+" "+c.name.toUpperCase()+" "+c.y).includes(q)));
+ let l=cars.filter(c=>okPrice(c)&&(!F.type||c.type===F.type)&&(!F.st||c.s===F.st)&&(!b||c.brand===b)&&(!q||(c.brand+" "+c.name.toUpperCase()+" "+c.y).includes(q)||(q.replace(/\s/g,"").length>=2&&String(c.plt||"").includes(q.replace(/\s/g,"")))));
  const pv=c=>c.p||1e9;
  const cmp=so==="plo"?(a,z)=>pv(a)-pv(z):so==="phi"?(a,z)=>z.p-a.p:so==="new"?(a,z)=>z.yr-a.yr:(a,z)=>a.yr-z.yr;
  l.sort((a,z)=>(z.pics?1:0)-(a.pics?1:0)||cmp(a,z));

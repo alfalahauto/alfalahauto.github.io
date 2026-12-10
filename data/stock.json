@@ -540,7 +540,7 @@
    "co": "AF",
    "year": "2013",
    "model": "TOYOTA AVANZA 1.5G AT",
-   "status": "r",
+   "status": "b",
    "price": 21888,
    "features": [
     "1 OWNER (GERAN LAMA)",
@@ -591,7 +591,7 @@
    "co": "AF",
    "year": "2010",
    "model": "NISSAN GRAND LIVINA 1.8 AT",
-   "status": "r",
+   "status": "b",
    "price": 11888,
    "features": [],
    "date_in": "2026-10-19"
@@ -828,6 +828,26 @@
    "price": 0,
    "features": [],
    "date_in": "2026-12-04"
+  },
+  {
+   "plate": "JPW5552",
+   "co": "AF",
+   "year": "2014",
+   "model": "PROTON EXORA BOLD CFE PREMIUM 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-08"
+  },
+  {
+   "plate": "JLJ1108",
+   "co": "AF",
+   "year": "2003",
+   "model": "TOYOTA WISH 1.8 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-10"
   },
   {
    "plate": "JPA5184",

@@ -19,6 +19,8 @@ const waMsg=c=>`Salam, saya berminat dengan ${c.plt} ${c.bname} ${c.name} (${c.y
 const waGo=(c,n)=>window.open("https://wa.me/"+(n||"")+"?text="+encodeURIComponent(c?waMsg(c):"Salam, saya nak tanya pasal kereta dalam katalog. "+location.origin+location.pathname),"_blank","noopener");
 const SR=(()=>{const n=STAFF.length;if(n<2)return STAFF;let o;try{const v=sessionStorage.getItem("waRot");o=v===null?-1:+v;if(!(o>=0&&o<n)){o=Math.floor(Math.random()*n);sessionStorage.setItem("waRot",o)}}catch(e){o=Math.floor(Math.random()*n)}return STAFF.map((_,i)=>STAFF[(i+o)%n])})();
 const locBtns=()=>{const L=LOC||{};return (L.maps?`<a class="abtn" href="${esc(L.maps)}" target="_blank" rel="noopener"><img class="ico" src="icon/gmaps.svg" alt="" width="14" height="20"> Google Maps</a>`:"")+(L.waze?`<a class="abtn" href="${esc(L.waze)}" target="_blank" rel="noopener"><img class="ico" src="icon/waze.svg" alt="" width="20" height="20"> Waze</a>`:"")};
+const ttBtn=()=>LOC&&LOC.tiktok?`<a class="abtn" href="${esc(LOC.tiktok)}" target="_blank" rel="noopener"><img class="ico" src="icon/tiktok.svg" alt="" width="20" height="20"> TikTok</a>`:"";
+{const L=LOC||{},a=(u,i,n)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="icon/${i}.svg" alt=""> ${n}</a>`:"";const h=document.getElementById("hsoc");if(h)h.innerHTML=a(L.maps,"gmaps","Maps")+a(L.waze,"waze","Waze")+a(L.tiktok,"tiktok","TikTok")}
 const waPick=c=>{if(STAFF.length<2){waGo(c,STAFF[0]&&STAFF[0].wa);return}
  const p=$("pick");p.innerHTML=`<h3>Pilih staff untuk WhatsApp</h3><p class="mute">${c?esc(c.bname+" "+c.name)+" · ":""}semua staff boleh bantu</p>${SR.map((s,i)=>`<button class="staff" data-i="${i}">${WAI}<span>${esc(s.name||"Staff "+(i+1))}</span><small>${esc(s.wa.replace(/^6/,"").replace(/^(\d{3})(\d+)$/,"$1-$2"))}</small></button>`).join("")}<button class="link" data-x>Batal</button>`;
  p.onclick=e=>{const b=e.target.closest(".staff");if(b){waGo(c,SR[+b.dataset.i].wa);p.close()}else if(e.target.closest("[data-x]")||e.target===p)p.close()};p.showModal()};
@@ -34,7 +36,7 @@ const openDt=c=>{const d=$("dt");
  <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  <div class="acts"><button class="abtn wa" data-wa="${c.id}">${WAI} WhatsApp</button><button class="abtn sh" data-sh="${c.id}">${SHI} Kongsi</button></div>
  ${noticeHTML()}
- ${locBtns()?`<div class="acts">${locBtns()}</div>`:""}
+ ${locBtns()||LOC.tiktok?`<div class="acts">${locBtns()}${ttBtn()}</div>`:""}
  <h3>Spesifikasi</h3>
  <div class="specs">${row("y","Tahun",c.y)}${row("t","Transmisi",c.tr)}${c.cc?row("e","Enjin",c.cc+"L"):""}${row("k","Jenis",TYPE[c.type])}${row("b","Jenama",c.bname)}${row("s","Status",STN[c.s])}</div>
  <h3>Kelebihan</h3>

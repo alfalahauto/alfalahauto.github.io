@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "cars": [
   {
    "plate": "PFL7688",
@@ -1163,7 +1163,7 @@
    "co": "PS",
    "year": "2004",
    "model": "HONDA CITY IDSI 1.5 AT",
-   "status": "r",
+   "status": "b",
    "price": 6888,
    "features": [
     "ORIGINAL CONDITION",

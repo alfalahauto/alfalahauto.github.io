@@ -73,7 +73,7 @@ for r in rows:
     if n:
         img = f"{SITE}/pic/{plate}/1.jpg"; sz = jpg_size(P('pic', plate, '1.jpg'))
     else:
-        img = f"{SITE}/og-v2.jpg"; sz = (1200, 630)
+        img = f"{SITE}/og-v3.jpg"; sz = (1200, 630)
     url = f"{SITE}/k/{plate}/"
     page = f"""<!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">

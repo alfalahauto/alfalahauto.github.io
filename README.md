@@ -9,3 +9,6 @@ Laman: https://alfalahauto.github.io
 2. `pic/NOPLATE/1.jpg, 2.jpg, ...`: gambar dari folder Drive "PIC - NOPLATE - ...", kecilkan ke 960px, buang metadata.
 3. `data/contact.json`: nombor WhatsApp staff, alamat, link Maps/Waze, waktu buka.
 4. Jalankan `python3 build.py`, kemudian commit dan push.
+
+## Link kongsi kereta
+`build.py` juga jana `k/NOPLATE/index.html` untuk setiap kereta READY/ONGOING (preview WhatsApp: gambar depan `pic/NOPLATE/1.jpg`, plate, model, harga) dan buang page kereta yang dah tiada. Butang Kongsi dan WhatsApp dalam katalog guna link ini. Link lama kereta SOLD pergi ke `404.html` yang bawa ke katalog.

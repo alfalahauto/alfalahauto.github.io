@@ -8,6 +8,8 @@ stock = json.load(open(P('data', 'stock.json'), encoding='utf-8'))
 contact = json.load(open(P('data', 'contact.json'), encoding='utf-8'))
 today = datetime.date.fromisoformat(stock.get('updated') or datetime.date.today().isoformat())
 
+CO_NAME = {'AF': 'Al Falah Auto', 'PS': 'Paksheikh', 'MK': 'Mr Kar Auto'}
+
 def pics(plate):
     d = P('pic', plate)
     if not plate or not os.path.isdir(d):
@@ -29,6 +31,85 @@ for c in stock['cars']:
     rows.append([c['co'], c['year'], c['model'], c['status'], int(c.get('price') or 0),
                  c['plate'] if n else 0, c.get('features', []), key, n, new, c['plate']])
 
+
+# Page kongsi setiap kereta: k/PLATE/index.html (preview WhatsApp = gambar depan + plate + model + harga)
+SITE = 'https://alfalahauto.github.io'
+UP = r'\b(Crv|Hrv|Gls|Cfe|Cps|Sx|Se|Ez|Ezi|Av|Fb|Gl|Gs|Xl|Vl|Vti-L|Vti|I-Vtec|Vtec|Idsi|Bmw|Yd|K5|I10|E90|Acr30|Iv|Fl|Flx)\b'
+def cap(t):
+    t = re.sub(r'\b([a-z])', lambda m: m.group(1).upper(), t.lower())
+    return re.sub(UP, lambda m: m.group(0).upper(), t)
+def jpg_size(f):
+    try:
+        b = open(f, 'rb').read(); i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF: i += 1; continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(b[i+7:i+9], 'big'), int.from_bytes(b[i+5:i+7], 'big')
+            i += 2 + int.from_bytes(b[i+2:i+4], 'big')
+    except OSError:
+        pass
+    return None
+def h(t):
+    return (str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;'))
+KDIR = P('k')
+os.makedirs(KDIR, exist_ok=True)
+keep = set()
+for r in rows:
+    co, year, model, st, price, _, feats, key, n, _, plate = r
+    plate = re.sub(r'[^A-Z0-9]', '', str(plate).upper())
+    if not plate or plate in keep:
+        continue
+    keep.add(plate)
+    w = model.split()
+    name = cap(w[0]) + ' ' + cap(re.sub(r'\s?\b(AT|MT)\b', '', ' '.join(w[1:])).strip())
+    tr = 'Manual' if re.search(r'\bMT\b', model) else 'Auto'
+    title = f"{plate} · {name.strip()} {year}" + (f" · RM {price:,}" if price else "")
+    desc = ' · '.join([x for x in [tr, 'Booking' if st == 'b' else 'Ready', ('Harga tunai RM %s' % f'{price:,}') if price else 'Hubungi untuk harga', CO_NAME.get(co, '')] if x])
+    if feats:
+        desc += '. ' + ', '.join(feats[:4]).capitalize()
+    if n:
+        img = f"{SITE}/pic/{plate}/1.jpg"; sz = jpg_size(P('pic', plate, '1.jpg'))
+    else:
+        img = f"{SITE}/og-v2.jpg"; sz = (1200, 630)
+    url = f"{SITE}/k/{plate}/"
+    page = f"""<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{h(title)}</title>
+<meta name="description" content="{h(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Al Falah Auto · Paksheikh · Mr Kar">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{h(title)}">
+<meta property="og:description" content="{h(desc)}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:secure_url" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
+""" + (f'<meta property="og:image:width" content="{sz[0]}"><meta property="og:image:height" content="{sz[1]}">\n' if sz else '') + f"""<meta property="og:image:alt" content="{h(plate + ' ' + name + ' ' + year)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{h(title)}">
+<meta name="twitter:image" content="{img}">
+<link rel="icon" href="/favicon.ico">
+<script>location.replace("/#k={key}")</script>
+<style>body{{font-family:system-ui,sans-serif;text-align:center;padding:24px;color:#222}}img{{max-width:100%;border-radius:10px}}a{{color:#0a7c3e;font-weight:600}}</style>
+</head><body>
+<p><img src="{img}" alt="{h(name)}"></p>
+<h1 style="font-size:20px">{h(title)}</h1>
+<p><a href="/#k={key}">Lihat kereta ini dalam katalog</a></p>
+</body></html>
+"""
+    d = os.path.join(KDIR, plate); os.makedirs(d, exist_ok=True)
+    f = os.path.join(d, 'index.html')
+    if not os.path.exists(f) or open(f, encoding='utf-8').read() != page:
+        open(f, 'w', encoding='utf-8').write(page)
+for d in os.listdir(KDIR):  # buang page kereta yang dah SOLD / tiada dalam senarai
+    if d not in keep and os.path.isdir(os.path.join(KDIR, d)):
+        for x in os.listdir(os.path.join(KDIR, d)):
+            os.remove(os.path.join(KDIR, d, x))
+        os.rmdir(os.path.join(KDIR, d))
+
 staff = [s for s in contact.get('staff', []) if s.get('wa')]
 loc = contact.get('location', {})
 data = ("// Dijana oleh build.py dari data/stock.json — jangan edit terus\n"
@@ -49,4 +130,4 @@ autochk = ('<script>(()=>{const B=%s;const chk=()=>fetch("version.json?t="+Date.
 html = html.replace('</body>', autochk + '</body>', 1)
 open(P('version.json'), 'w', encoding='utf-8').write(json.dumps({'v': ver}) + '\n')
 open(P('index.html'), 'w', encoding='utf-8').write(html)
-print(f"{len(rows)} kereta, {sum(1 for r in rows if r[8])} ada gambar, {sum(r[9] for r in rows)} baru masuk, {len(staff)} staff")
+print(f"{len(keep)} page kongsi (k/), {len(rows)} kereta, {sum(1 for r in rows if r[8])} ada gambar, {sum(r[9] for r in rows)} baru masuk, {len(staff)} staff")

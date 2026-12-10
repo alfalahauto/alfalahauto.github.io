@@ -1,6 +1,6 @@
 # Katalog Stok Kereta
 
-Laman: https://alfalahauto.github.io
+Laman: https://alfalahautosenai.com (dulu alfalahauto.github.io, auto redirect)
 
 ## Cara kemas kini
 1. `data/stock.json`: senarai kereta READY (`"status":"r"`) dan ONGOING (`"status":"b"`) dari STOCK KERETA 2026. Kereta SOLD jangan dimasukkan.

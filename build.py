@@ -33,7 +33,9 @@ for c in stock['cars']:
 
 
 # Page kongsi setiap kereta: k/PLATE/index.html (preview WhatsApp = gambar depan + plate + model + harga)
-SITE = 'https://alfalahauto.github.io'
+# Domain laman: ikut fail CNAME (domain sendiri) kalau ada, kalau tak guna github.io
+_cn = P('CNAME')
+SITE = 'https://' + (open(_cn).read().strip() if os.path.exists(_cn) and open(_cn).read().strip() else 'alfalahauto.github.io')
 UP = r'\b(Crv|Hrv|Gls|Cfe|Cps|Sx|Se|Ez|Ezi|Av|Fb|Gl|Gs|Xl|Vl|Vti-L|Vti|I-Vtec|Vtec|Idsi|Bmw|Yd|K5|I10|E90|Acr30|Iv|Fl|Flx)\b'
 def cap(t):
     t = re.sub(r'\b([a-z])', lambda m: m.group(1).upper(), t.lower())
@@ -120,7 +122,7 @@ data = ("// Dijana oleh build.py dari data/stock.json — jangan edit terus\n"
         "const NOTICE = " + json.dumps(contact.get("notice", []), ensure_ascii=False) + ";\n"
         "const UPDATED = " + json.dumps(today.strftime('%-d %b %Y')) + ";\n")
 core = open(P('src', 'core.js'), encoding='utf-8').read().replace('/*@@DATA@@*/', data)
-html = open(P('src', 'top.html'), encoding='utf-8').read() + core + open(P('src', 'tail.js'), encoding='utf-8').read()
+html = open(P('src', 'top.html'), encoding='utf-8').read().replace('https://alfalahauto.github.io', SITE) + core + open(P('src', 'tail.js'), encoding='utf-8').read()
 # Versi build: app (home screen) semak version.json setiap kali dibuka, reload sendiri bila ada versi baru
 ver = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
 autochk = ('<script>(()=>{const B=%s;const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"})'

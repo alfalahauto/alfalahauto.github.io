@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "cars": [
   {
    "plate": "PFL7688",
@@ -10,19 +10,6 @@
    "price": 6888,
    "features": [],
    "date_in": "2024-08-22"
-  },
-  {
-   "plate": "AGX3600",
-   "co": "AF",
-   "year": "2008",
-   "model": "MITSUBISHI GRANDIS 2.4 AT",
-   "status": "b",
-   "price": 11888,
-   "features": [
-    "NEW PAINT",
-    "FULL LEATHER SEAT"
-   ],
-   "date_in": "2025-09-16"
   },
   {
    "plate": "KDP7429",
@@ -128,7 +115,7 @@
    "co": "AF",
    "year": "2012",
    "model": "PROTON PREVE CFE PREMIUM 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 9888,
    "features": [
     "PREMIUM TURBO",
@@ -223,7 +210,7 @@
    "co": "AF",
    "year": "2012",
    "model": "PEUGEOT 508 PREMIUM 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 10888,
    "features": [
     "FULL LEATHER SEAT",
@@ -270,16 +257,6 @@
    "features": [
     "ORIGINAL CONDITION"
    ],
-   "date_in": "2026-08-19"
-  },
-  {
-   "plate": "1M4U5500",
-   "co": "AF",
-   "year": "2016",
-   "model": "HONDA HRV 1.8 V AT",
-   "status": "b",
-   "price": 36888,
-   "features": [],
    "date_in": "2026-08-19"
   },
   {
@@ -460,18 +437,6 @@
     "ANDROID PLAYER"
    ],
    "date_in": "2026-10-10"
-  },
-  {
-   "plate": "JMV5743",
-   "co": "AF",
-   "year": "2008",
-   "model": "NISSAN GRAND LIVINA 1.8 AT",
-   "status": "b",
-   "price": 8888,
-   "features": [
-    "FULL LEATHER SEAT"
-   ],
-   "date_in": "2026-10-12"
   },
   {
    "plate": "JGS8038",
@@ -850,6 +815,26 @@
    "date_in": "2026-12-10"
   },
   {
+   "plate": "WTF1116",
+   "co": "AF",
+   "year": "2009",
+   "model": "PROTON EXORA CPS H-LINE 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-11"
+  },
+  {
+   "plate": "JNK464",
+   "co": "AF",
+   "year": "2012",
+   "model": "PROTON EXORA CFE PREMIUM 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-11"
+  },
+  {
    "plate": "JPA5184",
    "co": "PS",
    "year": "2013",
@@ -1226,7 +1211,7 @@
    "co": "PS",
    "year": "2005",
    "model": "INOKOM MATRIX GL 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 3999,
    "features": [
     "ANDROID PLAYER",

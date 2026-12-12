@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "cars": [
   {
    "plate": "PFL7688",
@@ -71,7 +71,7 @@
    "co": "AF",
    "year": "2010",
    "model": "TOYOTA VIOS 1.5 G AT",
-   "status": "r",
+   "status": "b",
    "price": 18888,
    "features": [
     "FULL LEATHER SEAT",
@@ -835,6 +835,26 @@
    "date_in": "2026-12-11"
   },
   {
+   "plate": "WMB7273",
+   "co": "AF",
+   "year": "2011",
+   "model": "NISSAN GRAND LIVINA 1.8 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-12"
+  },
+  {
+   "plate": "JGN9776",
+   "co": "AF",
+   "year": "2002",
+   "model": "PROTON WAJA MMC 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
    "plate": "JPA5184",
    "co": "PS",
    "year": "2013",
@@ -1196,7 +1216,7 @@
    "co": "PS",
    "year": "2011",
    "model": "NAZA FORTE SX 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 9888,
    "features": [
     "6 SPEED",

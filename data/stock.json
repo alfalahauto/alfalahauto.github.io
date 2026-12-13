@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "cars": [
   {
    "plate": "PFL7688",
@@ -456,7 +456,7 @@
    "year": "2015",
    "model": "NISSAN SYLPHY XL COMFORT 2.0 AT",
    "status": "r",
-   "price": 14888,
+   "price": 13888,
    "features": [
     "COMFORT",
     "FULL LEATHER SEAT",
@@ -566,7 +566,7 @@
    "co": "AF",
    "year": "2013",
    "model": "HONDA CITY 1.5E AT",
-   "status": "r",
+   "status": "b",
    "price": 17888,
    "features": [
     "PADDLE SHIFT",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "cars": [
   {
    "plate": "PFL7688",
@@ -852,7 +852,17 @@
    "status": "r",
    "price": 0,
    "features": [],
-   "date_in": ""
+   "date_in": "2026-12-13"
+  },
+  {
+   "plate": "JNM4654",
+   "co": "AF",
+   "year": "2012",
+   "model": "NISSAN GRAND LIVINA COMFORT 1.6 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-13"
   },
   {
    "plate": "JPA5184",

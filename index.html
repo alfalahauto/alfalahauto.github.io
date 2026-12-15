@@ -226,7 +226,7 @@ const RAW = [["AF","2003","HONDA CRV 2.0 AT","b",6888,0,[],"fb4d35",0,0,"PFL7688
 const STAFF = [{"name": "Fazrul", "wa": "60187644145"}, {"name": "Daus", "wa": "60139761994"}, {"name": "Irfan", "wa": "60199744252"}, {"name": "Rosli", "wa": "60137951873"}, {"name": "Aidid", "wa": "60168883877"}, {"name": "Farhan", "wa": "601158892786"}, {"name": "Akmal", "wa": "60172727226"}];
 const LOC = {"name": "AL FALAH AUTO ENTERPRISE", "address": "Lot 27817, Batu 17 1/2, Jalan Raya, Saleng, 81400 Senai, Johor Darul Ta'zim", "maps": "https://www.google.com/maps/search/?api=1&query=AL+FALAH+AUTO+ENTERPRISE+Senai", "waze": "https://waze.com/ul?q=AL%20FALAH%20AUTO%20ENTERPRISE%20Senai&navigate=yes", "hours": "9:30 pagi – 7:00 malam", "phone": "016-888 3877", "tiktok": "https://www.tiktok.com/@alfalahauto.senai"};
 const NOTICE = ["Semua bayaran (bank in / transfer) mestilah dibuat ke akaun rasmi: AL FALAH AUTO ENTERPRISE, PAKSHEIKH ENTERPRISE, MR KAR AUTO sahaja", "Untuk bayaran tunai (Cash), wajib dibuat di pejabat kami dan pelanggan mesti menerima resit rasmi"];
-const UPDATED = "14 Dec 2026";
+const UPDATED = "15 Dec 2026";
 
 const CO={AF:"AL FALAH AUTO",PS:"PAKSHEIKH",MK:"MR KAR AUTO"};
 const MPV=/EXORA|ALZA|GRANDIS|ESTIMA|ALPHARD|VELLFIRE|SERENA|AVANZA|WISH|STREAM|LIVINA|UNSER/;
@@ -354,6 +354,6 @@ const fromHash=()=>{const m=location.hash.match(/k=([0-9a-f]{6})/);if(!m)return;
 fromHash();window.addEventListener("hashchange",fromHash);
 }
 </script>
-<script>(()=>{const B="6ed4c006ab";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==B&&new URLSearchParams(location.search).get("v")!==j.v){location.replace(location.pathname+"?v="+j.v+location.hash)}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});})();</script>
+<script>(()=>{const B="c3d45ff9a9";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==B&&new URLSearchParams(location.search).get("v")!==j.v){location.replace(location.pathname+"?v="+j.v+location.hash)}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});})();</script>
 </body>
 </html>

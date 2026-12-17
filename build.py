@@ -33,15 +33,21 @@ def book_date(t):
         return None
     return dt if 2020 <= y and dt <= today_my + datetime.timedelta(days=1) else None
 
+# Simpanan tarikh booking (plate -> teks DATE SOLD). Dipakai bila stock.json tiada "booked"
+# (job harian tak tulis medan ni). Tambah plate baru di sini bila ada booking baru.
+_bk = P('data', 'booked.json')
+BOOKED = json.load(open(_bk, encoding='utf-8')) if os.path.exists(_bk) else {}
+
 rows = []
 hidden_book, bad_book = [], []
 for c in stock['cars']:
     if c.get('status') not in ('r', 'b'):
         continue  # SOLD / lain-lain tak dipaparkan
     if c['status'] == 'b':
-        bd = book_date(c.get('booked'))
+        booked = c.get('booked') or BOOKED.get(c['plate'], '')
+        bd = book_date(booked)
         if bd is None:
-            bad_book.append(f"{c['plate']} ({c.get('booked') or 'kosong'})")
+            bad_book.append(f"{c['plate']} ({booked or 'kosong'})")
         elif (today_my - bd).days > BOOK_DAYS:
             hidden_book.append(c['plate'])
             continue

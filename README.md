@@ -5,6 +5,7 @@ Laman: https://alfalahautosenai.com (dulu alfalahauto.github.io, auto redirect)
 ## Cara kemas kini
 1. `data/stock.json`: senarai kereta READY (`"status":"r"`) dan ONGOING (`"status":"b"`) dari STOCK KERETA 2026. Kereta SOLD jangan dimasukkan.
    Medan yang dibenarkan sahaja: plate, co (AF/PS/MK), year, model, status, price (BODY CASH dari INFO doc, atau PRICE sheet), features (dari INFO doc), date_in.
+   Kereta ONGOING tambah `booked`: teks asal lajur DATE SOLD (tarikh booking, dd/mm/yyyy). `build.py` papar label BOOKING hanya 14 hari dari tarikh itu (waktu Malaysia); lebih lama disorok dan page `k/` dibuang. Tarikh tak boleh dibaca: kekal papar dan build.py cetak AMARAN.
    **Jangan masukkan** kos, modal, untung, OTR, bayaran, baki, nama staff jualan, nama pembeli atau sumber kereta.
 2. `pic/NOPLATE/1.jpg, 2.jpg, ...`: gambar dari folder Drive "PIC - NOPLATE - ...", kecilkan ke 960px, buang metadata.
 3. `data/contact.json`: nombor WhatsApp staff, alamat, link Maps/Waze, waktu buka.

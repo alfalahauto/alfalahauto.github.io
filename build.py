@@ -16,10 +16,35 @@ def pics(plate):
         return 0
     return len([f for f in os.listdir(d) if re.fullmatch(r'\d+\.jpg', f)])
 
+# ONGOING (booking): papar label BOOKING hanya 14 hari dari tarikh booking (lajur DATE SOLD, dd/mm/yyyy).
+# Lebih 14 hari -> sorok. Tarikh tak boleh dibaca (typo/kosong) -> kekal papar dan dilaporkan.
+BOOK_DAYS = 14
+today_my = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+
+def book_date(t):
+    m = re.fullmatch(r'(\d{1,2})/+(\d{1,2})/+(\d{2}|\d{4})', re.sub(r'\s+', '', str(t or '')))
+    if not m:
+        return None
+    d, mo, y = int(m[1]), int(m[2]), int(m[3])
+    y += 2000 if y < 100 else 0
+    try:
+        dt = datetime.date(y, mo, d)
+    except ValueError:
+        return None
+    return dt if 2020 <= y and dt <= today_my + datetime.timedelta(days=1) else None
+
 rows = []
+hidden_book, bad_book = [], []
 for c in stock['cars']:
     if c.get('status') not in ('r', 'b'):
         continue  # SOLD / lain-lain tak dipaparkan
+    if c['status'] == 'b':
+        bd = book_date(c.get('booked'))
+        if bd is None:
+            bad_book.append(f"{c['plate']} ({c.get('booked') or 'kosong'})")
+        elif (today_my - bd).days > BOOK_DAYS:
+            hidden_book.append(c['plate'])
+            continue
     n = pics(c.get('plate', ''))
     new = 0
     if c.get('date_in'):
@@ -133,3 +158,7 @@ html = html.replace('</body>', autochk + '</body>', 1)
 open(P('version.json'), 'w', encoding='utf-8').write(json.dumps({'v': ver}) + '\n')
 open(P('index.html'), 'w', encoding='utf-8').write(html)
 print(f"{len(keep)} page kongsi (k/), {len(rows)} kereta, {sum(1 for r in rows if r[8])} ada gambar, {sum(r[9] for r in rows)} baru masuk, {len(staff)} staff")
+if hidden_book:
+    print(f"Booking > {BOOK_DAYS} hari (disorok): " + ', '.join(hidden_book))
+if bad_book:
+    print("AMARAN tarikh booking tak boleh baca (kekal papar): " + ', '.join(bad_book))

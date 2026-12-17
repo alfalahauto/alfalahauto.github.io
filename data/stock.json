@@ -9,7 +9,8 @@
    "status": "b",
    "price": 6888,
    "features": [],
-   "date_in": "2024-08-22"
+   "date_in": "2024-08-22",
+   "booked": "20/06/2026"
   },
   {
    "plate": "KDP7429",
@@ -44,7 +45,8 @@
    "status": "b",
    "price": 17888,
    "features": [],
-   "date_in": "2026-02-21"
+   "date_in": "2026-02-21",
+   "booked": "16/03/2026"
   },
   {
    "plate": "WTN3977",
@@ -54,7 +56,8 @@
    "status": "b",
    "price": 14888,
    "features": [],
-   "date_in": "2026-02-23"
+   "date_in": "2026-02-23",
+   "booked": "12/10/2026"
   },
   {
    "plate": "JUT3457",
@@ -64,7 +67,8 @@
    "status": "b",
    "price": 11888,
    "features": [],
-   "date_in": "2026-02-23"
+   "date_in": "2026-02-23",
+   "booked": "08/04/2026"
   },
   {
    "plate": "AHD2890",
@@ -79,7 +83,8 @@
     "ANDROID PLAYER(SOUNDSTREAM)",
     "SPEAKER TWEETER SOUNDSTREAM"
    ],
-   "date_in": "2026-04-28"
+   "date_in": "2026-04-28",
+   "booked": "12/12/2026"
   },
   {
    "plate": "VFQ7258",
@@ -124,7 +129,8 @@
     "NEW PAINT",
     "READY PUSPAKOM (EXP 02/03/27)"
    ],
-   "date_in": "2026-06-13"
+   "date_in": "2026-06-13",
+   "booked": "11/12/2026"
   },
   {
    "plate": "JNT8028",
@@ -219,7 +225,8 @@
     "PUSH START BUTTON KEYLESS",
     "ANDROID PLAYER"
    ],
-   "date_in": "2026-08-13"
+   "date_in": "2026-08-13",
+   "booked": "11/12/2026"
   },
   {
    "plate": "JQX2392",
@@ -400,7 +407,8 @@
    "status": "b",
    "price": 15000,
    "features": [],
-   "date_in": "2026-10-05"
+   "date_in": "2026-10-05",
+   "booked": "05/10/2026"
   },
   {
    "plate": "DAX541",
@@ -485,7 +493,7 @@
    "co": "AF",
    "year": "2010",
    "model": "HYUNDAI SONATA GLS 2.0 AT",
-   "status": "b",
+   "status": "r",
    "price": 12888,
    "features": [],
    "date_in": "2026-10-14"
@@ -513,7 +521,8 @@
     "NEW PAINT",
     "2 KEY"
    ],
-   "date_in": "2026-10-17"
+   "date_in": "2026-10-17",
+   "booked": "10/12/2026"
   },
   {
    "plate": "JPQ2326",
@@ -552,16 +561,6 @@
    "date_in": "2026-10-18"
   },
   {
-   "plate": "JMM9662",
-   "co": "AF",
-   "year": "2010",
-   "model": "NISSAN GRAND LIVINA 1.8 AT",
-   "status": "b",
-   "price": 11888,
-   "features": [],
-   "date_in": "2026-10-19"
-  },
-  {
    "plate": "JG4834J",
    "co": "AF",
    "year": "2013",
@@ -572,7 +571,8 @@
     "PADDLE SHIFT",
     "2 KEYS"
    ],
-   "date_in": "2026-10-21"
+   "date_in": "2026-10-21",
+   "booked": "13/12/2026"
   },
   {
    "plate": "JEM6981",
@@ -607,7 +607,8 @@
    "status": "b",
    "price": 10888,
    "features": [],
-   "date_in": "2026-11-03"
+   "date_in": "2026-11-03",
+   "booked": "20/11/2026"
   },
   {
    "plate": "WVS9212",
@@ -705,16 +706,6 @@
     "ANDROID PLAYER"
    ],
    "date_in": "2026-11-21"
-  },
-  {
-   "plate": "PMG6008",
-   "co": "AF",
-   "year": "2015",
-   "model": "PROTON SUPRIMA S PREMIUM 1.6 AT",
-   "status": "b",
-   "price": 12888,
-   "features": [],
-   "date_in": "2026-11-23"
   },
   {
    "plate": "PLB1974",
@@ -1003,7 +994,8 @@
    "status": "b",
    "price": 9888,
    "features": [],
-   "date_in": "2026-09-09"
+   "date_in": "2026-09-09",
+   "booked": "25/10/2026"
   },
   {
    "plate": "WVX2873",
@@ -1081,7 +1073,8 @@
    "status": "b",
    "price": 5888,
    "features": [],
-   "date_in": "2026-10-01"
+   "date_in": "2026-10-01",
+   "booked": "12/11/2026"
   },
   {
    "plate": "PKC7977",
@@ -1205,7 +1198,8 @@
     "SPORT RIM",
     "ANDROID PLAYER"
    ],
-   "date_in": "2026-11-10"
+   "date_in": "2026-11-10",
+   "booked": "09/12/2026"
   },
   {
    "plate": "WVC4823",
@@ -1234,7 +1228,8 @@
     "PUSH START BUTTON KEYLESS",
     "NEW PAINT"
    ],
-   "date_in": "2026-11-12"
+   "date_in": "2026-11-12",
+   "booked": "12/12/2026"
   },
   {
    "plate": "JG3726J",
@@ -1250,7 +1245,8 @@
     "NO PLATE BARU",
     "ENGINE DAN GEARBOX SMOOTH"
    ],
-   "date_in": "2026-11-18"
+   "date_in": "2026-11-18",
+   "booked": "11/12/2026"
   },
   {
    "plate": "JHB1198",

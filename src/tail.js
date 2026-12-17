@@ -1,10 +1,14 @@
 const fmtPlate=p=>String(p).replace(/^([A-Z]+)(\d+)([A-Z]*)$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(" "));
 const gal=c=>{const [p,k]=c.pics;return `<div class="gal">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="${esc(c.bname+" "+c.name)} gambar ${j+1}" loading="lazy" decoding="async">`).join("")}</div><span class="cnt">1/${k}</span><button class="nav l" aria-label="Gambar sebelum">‹</button><button class="nav r" aria-label="Gambar seterusnya">›</button>`};
+const KEYF=[/360/,/SUNROOF|MOONROOF/,/PUSH START|KEYLESS/,/LEATHER/,/REVERSE CAM|CAMERA/,/ANDROID/,/PADDLE/,/POWER SEAT/];
+const key1=d=>{for(const r of KEYF){const f=d.find(x=>r.test(x));if(f)return f}return d[0]};
+const capF=t=>t.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()).replace(/\(.*?\)/g,"").trim();
 const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}" aria-label="${esc(c.bname+" "+c.name)}, lihat butiran">
   <div class="pic">${c.pics?gal(c):svg(c)}<span class="pill ${c.s==="r"?"ready":"book"}">${c.s==="r"?"Ready":"Booking"}</span>${c.nw?'<span class="pill new">Baru masuk</span>':""}${c.pics?"":'<span class="ph">Gambar akan datang</span>'}</div>
   <div class="info"><div class="corow"><span class="co">${CO[c.co]}</span><span class="plt">${esc(fmtPlate(c.plt))}</span></div>
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
-  <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""} <i>•</i> ${TYPE[c.type]}</div>
+  <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""}<span class="ty"> <i>•</i> ${TYPE[c.type]}</span></div>
+  <div class="feat1">${c.d.length?`<span>${esc(capF(key1(c.d)))}</span>`:""}</div>
   <div class="prow">${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}<button class="wa-mini" data-wa="${c.id}" aria-label="WhatsApp tentang kereta ini">${WAI}</button></div></div>
  </article>`;
 const STN={r:"Ready",b:"Booking"};

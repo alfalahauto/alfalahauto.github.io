@@ -382,7 +382,10 @@
    "model": "PROTON PERSONA H-LINE 1.6 AT",
    "status": "r",
    "price": 8888,
-   "features": [],
+   "features": [
+    "FULL LEATHER SEAT",
+    "NEW PAINT"
+   ],
    "date_in": "2026-09-30"
   },
   {
@@ -495,7 +498,13 @@
    "model": "HYUNDAI SONATA GLS 2.0 AT",
    "status": "r",
    "price": 12888,
-   "features": [],
+   "features": [
+    "SUNROOF MOONROOF",
+    "PUSH START BUTTON KEYLESS",
+    "FULL LEATHER SEAT",
+    "1 POWER SEAT",
+    "2 KEY"
+   ],
    "date_in": "2026-10-14"
   },
   {
@@ -673,7 +682,9 @@
    "model": "TOYOTA AVANZA 1.3E MT",
    "status": "r",
    "price": 9888,
-   "features": [],
+   "features": [
+    "LEATHER SEAT"
+   ],
    "date_in": "2026-11-18"
   },
   {
@@ -1202,7 +1213,10 @@
    "model": "PROTON WAJA 1.6 MT",
    "status": "r",
    "price": 4888,
-   "features": [],
+   "features": [
+    "ORIGINAL CONDITION",
+    "SEAT LEATHER"
+   ],
    "date_in": "2026-10-23"
   },
   {

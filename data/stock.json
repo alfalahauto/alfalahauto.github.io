@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "cars": [
   {
    "plate": "PFL7688",
@@ -771,8 +771,10 @@
    "year": "2008",
    "model": "TOYOTA VIOS 1.5G AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 15888,
+   "features": [
+    "FULL LEATHER SEAT"
+   ],
    "date_in": "2026-12-03"
   },
   {
@@ -781,8 +783,12 @@
    "year": "2010",
    "model": "NISSAN LATIO SPORT 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 8888,
+   "features": [
+    "FULL LEATHER SEAT",
+    "KEY LESS",
+    "READY PUSPAKOM : (EXP 2/4/27)"
+   ],
    "date_in": "2026-12-04"
   },
   {
@@ -801,8 +807,10 @@
    "year": "2003",
    "model": "TOYOTA WISH 1.8 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 17888,
+   "features": [
+    "DVD PLAYER"
+   ],
    "date_in": "2026-12-10"
   },
   {
@@ -821,8 +829,12 @@
    "year": "2012",
    "model": "PROTON EXORA CFE PREMIUM 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 9888,
+   "features": [
+    "CFE PREMIUM",
+    "FULL LEATHER SEAT",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-12-11"
   },
   {
@@ -854,6 +866,26 @@
    "price": 0,
    "features": [],
    "date_in": "2026-12-13"
+  },
+  {
+   "plate": "JFN9126",
+   "co": "AF",
+   "year": "1999",
+   "model": "PERODUA KANCIL 850 EZ AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-17"
+  },
+  {
+   "plate": "JPP9653",
+   "co": "AF",
+   "year": "2013",
+   "model": "PERODUA MYVI 1.3 SE AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-17"
   },
   {
    "plate": "JPA5184",
@@ -1293,6 +1325,16 @@
     "ORIGINAL CONDITION",
     "PUSPAKOM READY"
    ],
+   "date_in": ""
+  },
+  {
+   "plate": "MBW9360",
+   "co": "MK",
+   "year": "2010",
+   "model": "NISSAN SYLPHY 2.0 AT",
+   "status": "r",
+   "price": 8888,
+   "features": [],
    "date_in": ""
   }
  ]

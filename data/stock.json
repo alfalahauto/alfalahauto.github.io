@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "cars": [
   {
    "plate": "PFL7688",
@@ -33,7 +33,7 @@
    "year": "2012",
    "model": "PROTON EXORA BOLD CPS 1.6 MT",
    "status": "r",
-   "price": 9388,
+   "price": 8888,
    "features": [],
    "date_in": "2026-02-14"
   },
@@ -92,7 +92,7 @@
    "year": "2013",
    "model": "KIA OPTIMA K5 2.0 AT",
    "status": "r",
-   "price": 16888,
+   "price": 15888,
    "features": [
     "FULL LEATHER SEAT",
     "PUSH START BUTTON KEYLESS",
@@ -138,7 +138,7 @@
    "year": "2012",
    "model": "HONDA CIVIC FB HYBRID 1.5 AT",
    "status": "r",
-   "price": 16888,
+   "price": 15888,
    "features": [
     "PUSH START BUTTON KEYLESS",
     "FULL LEATHER SEAT",
@@ -426,7 +426,7 @@
    "year": "2010",
    "model": "PERODUA ALZA SX 1.5 AT",
    "status": "r",
-   "price": 11888,
+   "price": 10888,
    "features": [
     "ANDROID PLAYER"
    ],
@@ -693,7 +693,7 @@
    "year": "2003/2007",
    "model": "TOYOTA ALPHARD X 2.4 AT",
    "status": "r",
-   "price": 25888,
+   "price": 24888,
    "features": [
     "2 POWER DOOR",
     "ANDROID PLAYER",

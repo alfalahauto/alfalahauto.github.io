@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "cars": [
   {
    "plate": "PFL7688",
@@ -741,7 +741,7 @@
    "year": "2014",
    "model": "HYUNDAI SONATA GLS 2.0 AT",
    "status": "r",
-   "price": 0,
+   "price": 13888,
    "features": [],
    "date_in": "2026-11-30"
   },
@@ -777,7 +777,7 @@
    "year": "2014",
    "model": "PROTON EXORA BOLD CFE PREMIUM 1.6 AT",
    "status": "r",
-   "price": 0,
+   "price": 11888,
    "features": [],
    "date_in": "2026-12-08"
   },
@@ -866,6 +866,56 @@
    "price": 0,
    "features": [],
    "date_in": "2026-12-17"
+  },
+  {
+   "plate": "CDA1938",
+   "co": "AF",
+   "year": "2012",
+   "model": "PERODUA ALZA AV 1.5 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-20"
+  },
+  {
+   "plate": "WVS5215",
+   "co": "AF",
+   "year": "2011",
+   "model": "NISSAN SERENA COMFORT 2.0 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-20"
+  },
+  {
+   "plate": "WC6963Q",
+   "co": "AF",
+   "year": "2016",
+   "model": "NISSAN SERENA S-HYBRID HIGHWAY STAR 2.0 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-20"
+  },
+  {
+   "plate": "MBQ513",
+   "co": "AF",
+   "year": "2007",
+   "model": "PROTON WIRA GL 1.5 MT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "AER1879",
+   "co": "AF",
+   "year": "2002",
+   "model": "TOYOTA COROLLA ALTIS 1.8 G AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
   },
   {
    "plate": "JPA5184",

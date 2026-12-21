@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "cars": [
   {
    "plate": "PFL7688",
@@ -69,22 +69,6 @@
    "features": [],
    "date_in": "2026-02-23",
    "booked": "08/04/2026"
-  },
-  {
-   "plate": "AHD2890",
-   "co": "AF",
-   "year": "2010",
-   "model": "TOYOTA VIOS 1.5 G AT",
-   "status": "b",
-   "price": 18888,
-   "features": [
-    "FULL LEATHER SEAT",
-    "CAMERA 360",
-    "ANDROID PLAYER(SOUNDSTREAM)",
-    "SPEAKER TWEETER SOUNDSTREAM"
-   ],
-   "date_in": "2026-04-28",
-   "booked": "12/12/2026"
   },
   {
    "plate": "VFQ7258",
@@ -437,12 +421,13 @@
    "co": "AF",
    "year": "2002",
    "model": "NISSAN SENTRA 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 3888,
    "features": [
-    "PUSPAKOM READY (EXP 19/02/27)"
+    "PUSPAKOM READY ( EXP 19/02/27 )"
    ],
-   "date_in": "2026-10-12"
+   "date_in": "2026-10-12",
+   "booked": "19/12/2026"
   },
   {
    "plate": "BNM5035",
@@ -499,22 +484,6 @@
    "price": 7888,
    "features": [],
    "date_in": "2026-10-17"
-  },
-  {
-   "plate": "JPK266",
-   "co": "AF",
-   "year": "2013",
-   "model": "TOYOTA AVANZA 1.5G AT",
-   "status": "b",
-   "price": 21888,
-   "features": [
-    "1 OWNER (GERAN LAMA)",
-    "ANDROID PLAYER",
-    "NEW PAINT",
-    "2 KEY"
-   ],
-   "date_in": "2026-10-17",
-   "booked": "10/12/2026"
   },
   {
    "plate": "JPQ2326",
@@ -778,7 +747,11 @@
    "model": "PROTON EXORA BOLD CFE PREMIUM 1.6 AT",
    "status": "r",
    "price": 11888,
-   "features": [],
+   "features": [
+    "CFE PREMIUM TURBO",
+    "FULL LEATHER SEAT",
+    "NEW PAINT"
+   ],
    "date_in": "2026-12-08"
   },
   {
@@ -822,10 +795,11 @@
    "co": "AF",
    "year": "2011",
    "model": "NISSAN GRAND LIVINA 1.8 AT",
-   "status": "r",
-   "price": 0,
+   "status": "b",
+   "price": 10888,
    "features": [],
-   "date_in": "2026-12-12"
+   "date_in": "2026-12-12",
+   "booked": "19/12/2026"
   },
   {
    "plate": "JGN9776",
@@ -833,8 +807,11 @@
    "year": "2002",
    "model": "PROTON WAJA MMC 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 4888,
+   "features": [
+    "ENGINE MITSUBISHI",
+    "LEATHER SEAT"
+   ],
    "date_in": "2026-12-13"
   },
   {
@@ -853,8 +830,10 @@
    "year": "1999",
    "model": "PERODUA KANCIL 850 EZ AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 2999,
+   "features": [
+    "DALAMAN KEMAS"
+   ],
    "date_in": "2026-12-17"
   },
   {
@@ -916,6 +895,16 @@
    "price": 0,
    "features": [],
    "date_in": ""
+  },
+  {
+   "plate": "JRA404",
+   "co": "AF",
+   "year": "2012",
+   "model": "HONDA CITY 1.5E AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": "2026-12-21"
   },
   {
    "plate": "JPA5184",
@@ -1230,13 +1219,14 @@
    "co": "PS",
    "year": "2007",
    "model": "PROTON WAJA 1.6 MT",
-   "status": "r",
+   "status": "b",
    "price": 4888,
    "features": [
     "ORIGINAL CONDITION",
     "SEAT LEATHER"
    ],
-   "date_in": "2026-10-23"
+   "date_in": "2026-10-23",
+   "booked": "19/12/2026"
   },
   {
    "plate": "NCP6611",

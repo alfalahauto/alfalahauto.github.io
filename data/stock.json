@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "cars": [
   {
    "plate": "PFL7688",
@@ -710,8 +710,13 @@
    "year": "2014",
    "model": "HYUNDAI SONATA GLS 2.0 AT",
    "status": "r",
-   "price": 13888,
-   "features": [],
+   "price": 14888,
+   "features": [
+    "SUNROOF MOONROOF",
+    "PUSH START BUTTON KEYLESS",
+    "FULL LEATHER SEAT",
+    "1 POWER SEAT"
+   ],
    "date_in": "2026-11-30"
   },
   {
@@ -772,7 +777,7 @@
    "year": "2009",
    "model": "PROTON EXORA CPS H-LINE 1.6 AT",
    "status": "r",
-   "price": 0,
+   "price": 8888,
    "features": [],
    "date_in": "2026-12-11"
   },
@@ -820,8 +825,11 @@
    "year": "2012",
    "model": "NISSAN GRAND LIVINA COMFORT 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 11888,
+   "features": [
+    "INTERIOR BLACK",
+    "COMFORT"
+   ],
    "date_in": "2026-12-13"
   },
   {
@@ -884,7 +892,7 @@
    "status": "r",
    "price": 0,
    "features": [],
-   "date_in": ""
+   "date_in": "2026-12-20"
   },
   {
    "plate": "AER1879",
@@ -894,7 +902,7 @@
    "status": "r",
    "price": 0,
    "features": [],
-   "date_in": ""
+   "date_in": "2026-12-21"
   },
   {
    "plate": "JRA404",
@@ -905,6 +913,26 @@
    "price": 0,
    "features": [],
    "date_in": "2026-12-21"
+  },
+  {
+   "plate": "CDH1854",
+   "co": "AF",
+   "year": "2013",
+   "model": "NISSAN SERENA S-HYBRID HIGHWAY STAR 2.0 AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
+  },
+  {
+   "plate": "WXQ9652",
+   "co": "AF",
+   "year": "2012",
+   "model": "TOYOTA AVANZA 1.5G AT",
+   "status": "r",
+   "price": 0,
+   "features": [],
+   "date_in": ""
   },
   {
    "plate": "JPA5184",
@@ -1308,8 +1336,12 @@
    "year": "2013",
    "model": "PROTON EXORA BOLD CPS 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 9888,
+   "features": [
+    "CFE STANDARD",
+    "ROOF MONITOR",
+    "ANDROID PLAYER"
+   ],
    "date_in": "2026-11-25"
   },
   {
@@ -1318,8 +1350,12 @@
    "year": "2014",
    "model": "PROTON PERSONA ELEGANCE 1.6 AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 8888,
+   "features": [
+    "GOOD PAINT",
+    "ENJIN SENYAP",
+    "SUSPENTION TAKDA BUNYI, BAWAK SEDAP"
+   ],
    "date_in": "2026-11-26"
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "cars": [
   {
    "plate": "PFL7688",
@@ -922,7 +922,7 @@
    "status": "r",
    "price": 0,
    "features": [],
-   "date_in": ""
+   "date_in": "2026-12-22"
   },
   {
    "plate": "WXQ9652",
@@ -1334,11 +1334,11 @@
    "plate": "JPT2101",
    "co": "PS",
    "year": "2013",
-   "model": "PROTON EXORA BOLD CPS 1.6 AT",
+   "model": "PROTON EXORA BOLD 1.6 AT",
    "status": "r",
    "price": 9888,
    "features": [
-    "CFE STANDARD",
+    "BOLD STANDARD",
     "ROOF MONITOR",
     "ANDROID PLAYER"
    ],

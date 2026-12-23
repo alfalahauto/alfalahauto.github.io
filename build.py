@@ -38,6 +38,20 @@ def book_date(t):
 _bk = P('data', 'booked.json')
 BOOKED = json.load(open(_bk, encoding='utf-8')) if os.path.exists(_bk) else {}
 
+# Harga asal (plate -> harga pertama dalam katalog). Fail ini dikemas kini sendiri di sini:
+# kereta yang baru ada harga ditambah, harga asal sedia ada tak diubah.
+# Harga sekarang lebih rendah dari harga asal -> katalog papar harga asal kena potong.
+_pa = P('data', 'price_asal.json')
+ASAL = json.load(open(_pa, encoding='utf-8')) if os.path.exists(_pa) else {}
+for c in stock['cars']:
+    if int(c.get('price') or 0) > 0:
+        ASAL.setdefault(c['plate'], int(c['price']))
+open(_pa, 'w', encoding='utf-8').write(json.dumps(ASAL, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+
+def was(c):
+    asal, now = ASAL.get(c['plate'], 0), int(c.get('price') or 0)
+    return asal if asal > now > 0 else 0
+
 rows = []
 hidden_book, bad_book = [], []
 for c in stock['cars']:
@@ -60,7 +74,7 @@ for c in stock['cars']:
             pass
     key = hashlib.sha1(c['plate'].encode()).hexdigest()[:6]  # id link tanpa dedah no plate
     rows.append([c['co'], c['year'], c['model'], c['status'], int(c.get('price') or 0),
-                 c['plate'] if n else 0, c.get('features', []), key, n, new, c['plate']])
+                 c['plate'] if n else 0, c.get('features', []), key, n, new, c['plate'], was(c)])
 
 
 # Page kongsi setiap kereta: k/PLATE/index.html (preview WhatsApp = gambar depan + plate + model + harga)
@@ -89,7 +103,7 @@ KDIR = P('k')
 os.makedirs(KDIR, exist_ok=True)
 keep = set()
 for r in rows:
-    co, year, model, st, price, _, feats, key, n, _, plate = r
+    co, year, model, st, price, _, feats, key, n, _, plate, _ = r
     plate = re.sub(r'[^A-Z0-9]', '', str(plate).upper())
     if not plate or plate in keep:
         continue
@@ -146,7 +160,7 @@ for d in os.listdir(KDIR):  # buang page kereta yang dah SOLD / tiada dalam sena
 staff = [s for s in contact.get('staff', []) if s.get('wa')]
 loc = contact.get('location', {})
 data = ("// Dijana oleh build.py dari data/stock.json — jangan edit terus\n"
-        "// [syarikat, tahun, model, status, harga, folder gambar, ciri, id, bil gambar, baru masuk]\n"
+        "// [syarikat, tahun, model, status, harga, folder gambar, ciri, id, bil gambar, baru masuk, plate, harga asal (0 = tak turun)]\n"
         "const RAW = " + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ";\n"
         "const STAFF = " + json.dumps(staff, ensure_ascii=False) + ";\n"
         "const LOC = " + json.dumps(loc, ensure_ascii=False) + ";\n"

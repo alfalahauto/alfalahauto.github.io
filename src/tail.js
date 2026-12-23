@@ -9,7 +9,7 @@ const card=c=>`<article class="car" tabindex="0" role="button" data-id="${c.id}"
   <h2>${esc(c.bname)} ${esc(c.name)}</h2>
   <div class="spec">${esc(c.y)} <i>•</i> ${esc(c.tr)}${c.cc?` <i>•</i> ${esc(c.cc)}L`:""}<span class="ty"> <i>•</i> ${TYPE[c.type]}</span></div>
   <div class="feat1">${c.d.length?`<span>${esc(capF(key1(c.d)))}</span>`:""}</div>
-  <div class="prow">${c.p?`<div class="pr">${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}<button class="wa-mini" data-wa="${c.id}" aria-label="WhatsApp tentang kereta ini">${WAI}</button></div></div>
+  <div class="prow">${c.p?`<div class="pr">${c.was?`<s class="was">${rm(c.was)}</s>`:""}${rm(c.p)}<small>tunai</small></div>`:'<div class="pr na">Hubungi untuk harga</div>'}<button class="wa-mini" data-wa="${c.id}" aria-label="WhatsApp tentang kereta ini">${WAI}</button></div></div>
  </article>`;
 const STN={r:"Ready",b:"Booking"};
 const big=c=>{if(!c.pics)return `<div class="big">${svg(c)}</div>`;const [p,k]=c.pics;return `<div class="big">${gal(c).replace(/ loading="lazy"/g,"")}</div><div class="thumbs">${Array.from({length:k},(_,j)=>`<img src="pic/${p}/${j+1}.jpg" alt="" data-j="${j}"${j?"":' class="on"'}>`).join("")}</div>`};
@@ -37,7 +37,7 @@ const openDt=c=>{const d=$("dt");
  d.innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="dgrid"><div class="media">${big(c)}</div><div class="body">
  <div class="top"><span class="co">${CO[c.co]}</span><span class="plt">${esc(fmtPlate(c.plt))}</span><span class="pill ${c.s==="r"?"ready":"book"}" style="position:static">${STN[c.s]}</span></div>
  <h2>${esc(c.bname)} ${esc(c.name)}</h2>
- <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
+ <div class="pbox">${c.p?`<small>Harga body cash</small><div class="pr">${rm(c.p)}${c.was?` <s class="was">${rm(c.was)}</s>`:""}</div>`:'<div class="pr na">Hubungi untuk harga</div>'}</div>
  <div class="acts"><button class="abtn wa" data-wa="${c.id}">${WAI} WhatsApp</button><button class="abtn sh" data-sh="${c.id}">${SHI} Kongsi</button></div>
  ${noticeHTML()}
  ${locBtns()||LOC.tiktok?`<div class="acts">${locBtns()}${ttBtn()}</div>`:""}

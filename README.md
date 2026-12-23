@@ -9,6 +9,7 @@ Laman: https://alfalahautosenai.com (dulu alfalahauto.github.io, auto redirect)
    **Jangan masukkan** kos, modal, untung, OTR, bayaran, baki, nama staff jualan, nama pembeli atau sumber kereta.
 2. `pic/NOPLATE/1.jpg, 2.jpg, ...`: gambar dari folder Drive "PIC - NOPLATE - ...", kecilkan ke 960px, buang metadata.
 3. `data/contact.json`: nombor WhatsApp staff, alamat, link Maps/Waze, waktu buka.
+   `data/price_asal.json` (plate -> harga asal) dikemas kini sendiri oleh `build.py`; commit sekali, jangan buang. Kalau harga sekarang lebih rendah dari harga asal, katalog papar harga asal kena potong. Kalau harga asal tu silap taip, betulkan nombor plate itu dalam fail ini.
 4. Jalankan `python3 build.py`, kemudian commit dan push.
 
 ## Link kongsi kereta

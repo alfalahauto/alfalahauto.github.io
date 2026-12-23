@@ -16,9 +16,9 @@ def pics(plate):
         return 0
     return len([f for f in os.listdir(d) if re.fullmatch(r'\d+\.jpg', f)])
 
-# ONGOING (booking): papar label BOOKING hanya 14 hari dari tarikh booking (lajur DATE SOLD, dd/mm/yyyy).
-# Lebih 14 hari -> sorok. Tarikh tak boleh dibaca (typo/kosong) -> kekal papar dan dilaporkan.
-BOOK_DAYS = 14
+# ONGOING (booking): papar label BOOKING hanya 7 hari dari tarikh booking (lajur DATE SOLD, dd/mm/yyyy).
+# Lebih 7 hari -> sorok. Tarikh tak boleh dibaca (typo/kosong) -> kekal papar dan dilaporkan.
+BOOK_DAYS = 7
 today_my = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
 
 def book_date(t):

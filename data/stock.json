@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "cars": [
   {
    "plate": "PFL7688",
@@ -417,19 +417,6 @@
    "date_in": "2026-10-10"
   },
   {
-   "plate": "JGS8038",
-   "co": "AF",
-   "year": "2002",
-   "model": "NISSAN SENTRA 1.6 AT",
-   "status": "b",
-   "price": 3888,
-   "features": [
-    "PUSPAKOM READY ( EXP 19/02/27 )"
-   ],
-   "date_in": "2026-10-12",
-   "booked": "19/12/2026"
-  },
-  {
    "plate": "BNM5035",
    "co": "AF",
    "year": "2015",
@@ -786,14 +773,15 @@
    "co": "AF",
    "year": "2012",
    "model": "PROTON EXORA CFE PREMIUM 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 9888,
    "features": [
     "CFE PREMIUM",
     "FULL LEATHER SEAT",
     "ANDROID PLAYER"
    ],
-   "date_in": "2026-12-11"
+   "date_in": "2026-12-11",
+   "booked": "24/12/2026"
   },
   {
    "plate": "WMB7273",
@@ -1363,13 +1351,14 @@
    "co": "MK",
    "year": "2006",
    "model": "HONDA CITY VTEC 1.5 AT",
-   "status": "r",
+   "status": "b",
    "price": 6888,
    "features": [
     "ORIGINAL CONDITION",
     "PUSPAKOM READY"
    ],
-   "date_in": ""
+   "date_in": "",
+   "booked": "24/12/2026"
   },
   {
    "plate": "MBW9360",

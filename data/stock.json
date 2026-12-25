@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "cars": [
   {
    "plate": "PFL7688",
@@ -164,7 +164,7 @@
    "year": "2015",
    "model": "PERODUA AXIA G 1.0 AT",
    "status": "r",
-   "price": 13888,
+   "price": 12888,
    "features": [
     "ORIGINAL CONDITION",
     "PUSPAKOM READY (EXP 20/01/27)"
@@ -317,7 +317,7 @@
    "year": "2008",
    "model": "TOYOTA VIOS J 1.5 MT",
    "status": "r",
-   "price": 15888,
+   "price": 14888,
    "features": [
     "INTERIOR BLACK",
     "BUMPER & FANDER CUSTOM",
@@ -1175,7 +1175,7 @@
    "co": "PS",
    "year": "2014",
    "model": "PROTON PREVE EXECUTIVE 1.6 AT",
-   "status": "r",
+   "status": "b",
    "price": 10888,
    "features": [
     "INTERIOR KEMAS",
@@ -1183,7 +1183,8 @@
     "NEW PAINT",
     "NEW PAINT RIMS GLOSSY BLACK"
    ],
-   "date_in": "2026-10-05"
+   "date_in": "2026-10-05",
+   "booked": "25/12/2026"
   },
   {
    "plate": "CCJ7928",
@@ -1229,20 +1230,6 @@
     "ADJUSTABLE COMFORT"
    ],
    "date_in": "2026-10-11"
-  },
-  {
-   "plate": "JKG6597",
-   "co": "PS",
-   "year": "2007",
-   "model": "PROTON WAJA 1.6 MT",
-   "status": "b",
-   "price": 4888,
-   "features": [
-    "ORIGINAL CONDITION",
-    "SEAT LEATHER"
-   ],
-   "date_in": "2026-10-23",
-   "booked": "19/12/2026"
   },
   {
    "plate": "NCP6611",

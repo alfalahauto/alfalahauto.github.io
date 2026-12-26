@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "cars": [
   {
    "plate": "PFL7688",
@@ -873,7 +873,7 @@
    "date_in": "2026-12-20"
   },
   {
-   "plate": "MBQ513",
+   "plate": "MBQ512",
    "co": "AF",
    "year": "2007",
    "model": "PROTON WIRA GL 1.5 MT",
@@ -888,8 +888,11 @@
    "year": "2002",
    "model": "TOYOTA COROLLA ALTIS 1.8 G AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 8888,
+   "features": [
+    "INTERIOR LIKE NEW",
+    "ORI CONDITION"
+   ],
    "date_in": "2026-12-21"
   },
   {
@@ -909,7 +912,14 @@
    "model": "NISSAN SERENA S-HYBRID HIGHWAY STAR 2.0 AT",
    "status": "r",
    "price": 0,
-   "features": [],
+   "features": [
+    "S-HYBRID HIGHWAY STAR",
+    "2 POWER DOOR",
+    "FULL LEATHER SEAT",
+    "PUSH START BUTTON KEYLESS",
+    "ANDROID PLAYER + REVERSE CAMERA",
+    "2 KEY"
+   ],
    "date_in": "2026-12-22"
   },
   {

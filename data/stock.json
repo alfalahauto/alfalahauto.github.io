@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "cars": [
   {
    "plate": "PFL7688",
@@ -565,7 +565,8 @@
    "status": "r",
    "price": 13888,
    "features": [
-    "LEATHER SEAT"
+    "LEATHER SEAT",
+    "NEW PAINT"
    ],
    "date_in": "2026-11-03"
   },
@@ -784,17 +785,6 @@
    "booked": "24/12/2026"
   },
   {
-   "plate": "WMB7273",
-   "co": "AF",
-   "year": "2011",
-   "model": "NISSAN GRAND LIVINA 1.8 AT",
-   "status": "b",
-   "price": 10888,
-   "features": [],
-   "date_in": "2026-12-12",
-   "booked": "19/12/2026"
-  },
-  {
    "plate": "JGN9776",
    "co": "AF",
    "year": "2002",
@@ -928,8 +918,13 @@
    "year": "2012",
    "model": "TOYOTA AVANZA 1.5G AT",
    "status": "r",
-   "price": 0,
-   "features": [],
+   "price": 19888,
+   "features": [
+    "CAT ORIGINAL",
+    "2 KEY",
+    "1 OWNER",
+    "FULL BODYKIT"
+   ],
    "date_in": ""
   },
   {

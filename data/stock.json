@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "cars": [
   {
    "plate": "PFL7688",
@@ -901,7 +901,7 @@
    "year": "2013",
    "model": "NISSAN SERENA S-HYBRID HIGHWAY STAR 2.0 AT",
    "status": "r",
-   "price": 0,
+   "price": 24888,
    "features": [
     "S-HYBRID HIGHWAY STAR",
     "2 POWER DOOR",
@@ -1337,20 +1337,6 @@
     "SUSPENTION TAKDA BUNYI, BAWAK SEDAP"
    ],
    "date_in": "2026-11-26"
-  },
-  {
-   "plate": "MBJ9288",
-   "co": "MK",
-   "year": "2006",
-   "model": "HONDA CITY VTEC 1.5 AT",
-   "status": "b",
-   "price": 6888,
-   "features": [
-    "ORIGINAL CONDITION",
-    "PUSPAKOM READY"
-   ],
-   "date_in": "",
-   "booked": "24/12/2026"
   },
   {
    "plate": "MBW9360",

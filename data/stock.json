@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "cars": [
   {
    "plate": "PFL7688",
@@ -177,7 +177,7 @@
    "year": "2012",
    "model": "HONDA INSIGHT HYBRID 1.3 AT",
    "status": "r",
-   "price": 11888,
+   "price": 10888,
    "features": [
     "HYBRID"
    ],
@@ -917,7 +917,7 @@
    "co": "AF",
    "year": "2012",
    "model": "TOYOTA AVANZA 1.5G AT",
-   "status": "r",
+   "status": "b",
    "price": 19888,
    "features": [
     "CAT ORIGINAL",

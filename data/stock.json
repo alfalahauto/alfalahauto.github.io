@@ -1,17 +1,6 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "cars": [
-  {
-   "plate": "PFL7688",
-   "co": "AF",
-   "year": "2003",
-   "model": "HONDA CRV 2.0 AT",
-   "status": "b",
-   "price": 6888,
-   "features": [],
-   "date_in": "2024-08-22",
-   "booked": "20/06/2026"
-  },
   {
    "plate": "KDP7429",
    "co": "AF",
@@ -562,13 +551,14 @@
    "co": "AF",
    "year": "2014",
    "model": "PERODUA ALZA AV 1.5 MT",
-   "status": "r",
+   "status": "b",
    "price": 13888,
    "features": [
     "LEATHER SEAT",
     "NEW PAINT"
    ],
-   "date_in": "2026-11-03"
+   "date_in": "2026-11-03",
+   "booked": "31/12/2026"
   },
   {
    "plate": "VGW3630",
@@ -770,21 +760,6 @@
    "date_in": "2026-12-11"
   },
   {
-   "plate": "JNK464",
-   "co": "AF",
-   "year": "2012",
-   "model": "PROTON EXORA CFE PREMIUM 1.6 AT",
-   "status": "b",
-   "price": 9888,
-   "features": [
-    "CFE PREMIUM",
-    "FULL LEATHER SEAT",
-    "ANDROID PLAYER"
-   ],
-   "date_in": "2026-12-11",
-   "booked": "24/12/2026"
-  },
-  {
    "plate": "JGN9776",
    "co": "AF",
    "year": "2002",
@@ -798,29 +773,17 @@
    "date_in": "2026-12-13"
   },
   {
-   "plate": "JNM4654",
-   "co": "AF",
-   "year": "2012",
-   "model": "NISSAN GRAND LIVINA COMFORT 1.6 AT",
-   "status": "r",
-   "price": 11888,
-   "features": [
-    "INTERIOR BLACK",
-    "COMFORT"
-   ],
-   "date_in": "2026-12-13"
-  },
-  {
    "plate": "JFN9126",
    "co": "AF",
    "year": "1999",
    "model": "PERODUA KANCIL 850 EZ AT",
-   "status": "r",
+   "status": "b",
    "price": 2999,
    "features": [
     "DALAMAN KEMAS"
    ],
-   "date_in": "2026-12-17"
+   "date_in": "2026-12-17",
+   "booked": "01/01/2027"
   },
   {
    "plate": "JPP9653",
@@ -925,7 +888,7 @@
     "1 OWNER",
     "FULL BODYKIT"
    ],
-   "date_in": ""
+   "date_in": "2026-12-24"
   },
   {
    "plate": "JPA5184",
